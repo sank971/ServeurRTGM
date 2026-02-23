@@ -1,0 +1,26 @@
+# --- Serveur Web ---
+flask==3.0.3
+
+# --- Suppression de fond ---
+rembg==2.0.67
+onnxruntime==1.22.1
+PyMatting==1.1.14
+scikit-image==0.24.0
+
+# --- Vision et traitement d'image ---
+opencv-python-headless==4.10.0.84
+numpy==1.26.4
+scipy==1.13.1
+Pillow==10.3.0
+
+# --- Machine Learning ---
+scikit-learn==1.5.2
+
+# --- YOLOv8 ---
+ultralytics==8.3.52  # inclut torch & torchvision automatiquement
+
+# --- Utilitaires ---
+webcolors==1.13
+tqdm==4.67.1
+asgiref==3.8.1
+python-multipart==0.0.20

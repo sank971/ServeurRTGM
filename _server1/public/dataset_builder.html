@@ -1,0 +1,381 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dataset Builder YOLO</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600&display=swap");
+    :root{--bg:#f7f1e6;--ink:#1f2421;--line:#d7c7b4;--acc:#ff7f11;--acc2:#2f9c95;--danger:#d64045}
+    *{box-sizing:border-box} body{margin:0;font-family:"Space Grotesk",sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at -20% -10%,rgba(47,156,149,.2),transparent 70%),radial-gradient(1000px 450px at 120% 0%,rgba(255,127,17,.2),transparent 70%),var(--bg)}
+    .shell{max-width:1500px;margin:0 auto;padding:18px;display:grid;gap:12px}
+    .head{background:linear-gradient(125deg,var(--acc),var(--acc2));color:#fff;border-radius:14px;padding:10px 14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+    h1{margin:0;font-family:"Bebas Neue",sans-serif;font-size:1.9rem;font-weight:400;letter-spacing:.04em}
+    .layout{display:grid;grid-template-columns:320px 1fr;gap:12px}
+    .panel{background:#fff9f1;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+    .ph{padding:9px 12px;border-bottom:1px solid var(--line);background:rgba(47,156,149,.08);font-weight:700;display:flex;justify-content:space-between;gap:6px}
+    .pb{padding:10px}
+    .list{max-height:75vh;overflow:auto;display:grid;gap:8px}
+    .item{border:1px solid var(--line);border-radius:9px;padding:7px;background:#fff;cursor:pointer}
+    .item.active{border-color:var(--acc2);box-shadow:inset 0 0 0 2px rgba(47,156,149,.2)}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.chip{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:2px 7px;background:#fff}
+    .right{display:grid;gap:12px}
+    .work{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
+    .view{border:1px solid var(--line);border-radius:9px;min-height:300px;display:flex;align-items:center;justify-content:center;padding:8px;background:repeating-linear-gradient(45deg,rgba(47,156,149,.04),rgba(47,156,149,.04) 10px,rgba(255,127,17,.04) 10px,rgba(255,127,17,.04) 20px)}
+    #wrap{position:relative;display:inline-block;max-width:100%} #img{display:block;max-width:100%;max-height:70vh;border-radius:7px;border:1px solid rgba(0,0,0,.16)}
+    .box{position:absolute;border:2px solid var(--acc);background:rgba(255,127,17,.13);font-size:11px;font-weight:700;padding:1px 4px;pointer-events:none}.box.alt{border-color:var(--acc2);background:rgba(47,156,149,.12)}.box.sel{border-color:#1f2421;background:rgba(31,36,33,.12);box-shadow:0 0 0 2px rgba(31,36,33,.18) inset}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    label{display:grid;gap:4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#4e594f}
+    input,select,textarea,button{font:inherit} input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:7px;background:#fff}
+    textarea{min-height:68px;resize:vertical}
+    .btn{border:none;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:700}.p{background:var(--acc);color:#fff}.s{background:var(--acc2);color:#fff}.g{background:#fff;border:1px solid var(--line)}.d{background:var(--danger);color:#fff}
+    .table{border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:320px;background:#fff} table{width:100%;border-collapse:collapse;font-size:13px} th,td{border-bottom:1px solid #eee6db;padding:5px;white-space:nowrap} td input,td select{width:100%;min-width:78px;padding:5px} .table tr.sel td{background:rgba(47,156,149,.14)}
+    .status{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;font-size:13px;min-height:36px}
+    pre{margin:0;background:#171f1d;color:#c9f4e1;border-radius:8px;padding:10px;max-height:220px;overflow:auto;font-family:Consolas,monospace;font-size:12px}
+    .mono{font-family:Consolas,monospace;font-size:12px}
+    .overlay{display:none;position:fixed;inset:0;z-index:999;background:rgba(31,36,33,.55);backdrop-filter:blur(3px);align-items:center;justify-content:center}
+    .overlay.open{display:flex}
+    .modal{background:#fff9f1;border:2px solid var(--acc2);border-radius:16px;max-width:820px;width:94%;max-height:88vh;overflow:auto;padding:0;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+    .modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(125deg,var(--acc),var(--acc2));border-radius:14px 14px 0 0;color:#fff}
+    .modal-head h2{margin:0;font-family:"Bebas Neue",sans-serif;font-size:1.5rem;font-weight:400;letter-spacing:.04em}
+    .modal-close{background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer;padding:0 4px;line-height:1}
+    .modal-body{padding:18px 22px;font-size:14px;line-height:1.7}
+    .modal-body h3{font-family:"Bebas Neue",sans-serif;font-size:1.15rem;font-weight:400;letter-spacing:.03em;margin:18px 0 6px;color:var(--acc2)}
+    .modal-body h3:first-child{margin-top:0}
+    .modal-body table{border-collapse:collapse;font-size:13px;width:100%;margin:8px 0 14px}
+    .modal-body th,.modal-body td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+    .modal-body th{background:rgba(47,156,149,.1);font-weight:600}
+    .modal-body .tag{display:inline-block;background:var(--acc2);color:#fff;border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+    .modal-body .tag.o{background:var(--acc)}
+    .modal-body .tag.r{background:var(--danger)}
+    .modal-body code{background:#eee6db;border-radius:4px;padding:1px 5px;font-family:Consolas,monospace;font-size:12px}
+    .modal-body ul{margin:4px 0 10px;padding-left:22px}
+    .modal-body li{margin-bottom:3px}
+    .info-btn{background:rgba(255,255,255,.25);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:50%;width:32px;height:32px;font-size:16px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:background .15s}
+    .info-btn:hover{background:rgba(255,255,255,.45)}
+    .ht{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--acc2);color:#fff;font-size:11px;font-weight:700;cursor:help;vertical-align:middle;margin-left:2px;line-height:1;font-style:normal}
+    .lvl{display:inline-block;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;line-height:1.4;letter-spacing:.02em}
+    .lvl.ok{background:#b6e2d3;color:#1a5c3a}.lvl.miss{background:#f8d7da;color:#842029}.lvl.na{background:#e9ecef;color:#6c757d}
+    .filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+    .filter-bar .fbtn{font-size:11px;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer;background:#fff;transition:all .15s}
+    .filter-bar .fbtn.active{background:var(--acc2);color:#fff;border-color:var(--acc2)}
+    .filter-bar .fbtn:hover{border-color:var(--acc)}
+    .level-summary{font-size:11px;color:#4e594f;padding:4px 0;border-bottom:1px solid var(--line);margin-bottom:6px}
+    @media (max-width:1150px){.layout,.work{grid-template-columns:1fr}.list{max-height:230px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="head"><h1>Dataset Builder YOLO</h1><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="/" style="color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:4px 12px;border:2px solid rgba(255,255,255,.4);border-radius:8px">Accueil</a><a href="/dataset/guide" style="color:#fff;text-decoration:none;font-weight:600;font-size:13px;padding:4px 12px;border:2px solid rgba(255,255,255,.4);border-radius:8px">Guide</a><button class="info-btn" id="openInfo" title="Comment ca marche ?">?</button><button class="btn g" id="refresh">Actualiser images</button> <span class="mono" id="dir"></span> <span class="mono" id="progressInfo"></span></div></div>
+    <div class="layout">
+      <aside class="panel"><div class="ph"><span>Images a traiter</span><span class="mono" id="count">0</span></div><div class="pb" style="display:grid;gap:8px"><label style="text-transform:none;letter-spacing:0">Fichiers images<input id="uploadFiles" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp,image/*" multiple></label><div class="grid2"><label>Sous-dossier<input id="uploadSubdir" placeholder="optionnel (ex: lot_001)"></label><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="uploadOverwrite" type="checkbox">Ecraser noms existants</label></div><div class="grid2"><button class="btn s" id="upload">Importer dans a_traiter</button><button class="btn g" id="archive" title="Deplacer les images validees vers a_traiter_archive/ pour nettoyer le dossier">Archiver validees</button></div><div class="grid2"><button class="btn p" id="batchAnnotate" title="Lancer la detection YOLO sur toutes les images sans bbox et enregistrer les resultats automatiquement (non validees)">Auto-annoter bbox manquantes</button><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="batchOverwrite" type="checkbox">Re-analyser les deja annotees</label></div><div class="grid2"><label>Precharger N suivantes<input id="prefetchCount" type="number" min="1" max="200" step="1" value="20"></label><button class="btn g" id="prefetchNext" title="Telecharge a l'avance les prochaines images de la file d'attente lazy dans a_traiter pour accelerer la revue.">Precharger suivantes</button></div><div class="status" id="uploadStatus"></div><div class="level-summary" id="levelSummary"></div><div class="filter-bar" id="filterBar"><button class="fbtn active" data-filter="all">Toutes</button><button class="fbtn" data-filter="no-bbox">Sans bbox</button><button class="fbtn" data-filter="no-type">Type manquant</button><button class="fbtn" data-filter="no-attr">Attribut manquant</button><button class="fbtn" data-filter="complete">Completes</button><button class="fbtn" data-filter="approved">Validees</button></div><div class="list" id="list"></div></div></aside>
+      <main class="right">
+        <section class="panel">
+          <div class="ph"><span>Annotation</span><span class="mono" id="fileInfo">Aucune image</span></div>
+          <div class="pb work">
+            <div class="view"><div id="wrap"><img id="img" alt=""></div></div>
+            <div style="display:grid;gap:9px">
+              <div class="grid2"><label>Confiance<input id="conf" type="number" step="0.01" min="0" max="1" value="0.4"></label><label>Img Size<input id="imgsz" type="number" min="64" max="2048" value="640"></label></div>
+              <div class="grid3"><button class="btn g" id="analyze">Analyser image</button><button class="btn g" id="add">Ajouter bbox</button><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="approved" type="checkbox">Annotation validee</label></div>
+              <div class="table"><table><thead><tr><th>Classe</th><th>Nom</th><th>Type</th><th>Attribut</th><th>x1</th><th>y1</th><th>x2</th><th>y2</th><th>Action</th></tr></thead><tbody id="tbody"></tbody></table></div>
+              <label>Note annotation<textarea id="note" placeholder="Optionnel"></textarea></label>
+              <div class="grid2"><button class="btn p" id="save">Enregistrer annotation</button><button class="btn s" id="saveNext">Enregistrer et suivante</button></div>
+              <div class="status" id="annotStatus"></div>
+            </div>
+          </div>
+        </section>
+        <section class="panel"><div class="ph"><span>Export Dataset YOLO</span></div><div class="pb"><div class="grid3"><label>Nom dataset<input id="dsName" value="fashion_dataset_v1"></label><label>Train ratio<input id="ratio" type="number" step="0.01" min="0.1" max="0.95" value="0.8"></label><label>Mode export<select id="exportMode"><option value="detect">detect (bbox)</option><option value="stack">stack (classification)</option><option value="attribute">attribute (typeâ†’attr)</option><option value="all" selected>all (detect+stack+attr)</option></select></label></div><div class="grid2"><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="includeUnapproved" type="checkbox">Inclure non valides</label><button class="btn p" id="export">Exporter dataset</button></div><div class="status" id="expStatus"></div></div></section>
+
+        <section class="panel"><div class="ph"><span>Import CSV (fashion-dataset)</span><span class="ht" title="Importe automatiquement les images du fashion-dataset&#10;en utilisant styles.csv pour organiser les images&#10;dans la structure classify/{kind}/train/{type}/.&#10;&#10;Equivalent a un export stack deja pre-labellise: plus besoin d'annoter manuellement les 44K images.">&#9432;</span></div><div class="pb"><div class="grid3"><label>Val ratio<input id="csvValRatio" type="number" step="0.05" min="0.05" max="0.5" value="0.2"></label><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="csvDryRun" type="checkbox">Mode simulation (dry-run)</label><label style="display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0"><input id="csvDownloadUrls" type="checkbox">Telecharger depuis URLs du CSV</label></div><div class="grid3"><label>Colonne URL CSV<input id="csvUrlColumn" placeholder="auto (ex: image_url, link)"></label><button class="btn g" id="importCsvQueue" title="Ajoute les lignes CSV dans une file d'attente. Les images seront telechargees dans a_traiter seulement lors de leur ouverture et pre-annotees via le bot1.">Charger queue a_traiter (lazy)</button><button class="btn s" id="importCsv">Importer dataset classify</button></div><div class="status" id="csvStatus"></div></div></section>
+        <section class="panel"><div class="ph"><span>Entrainement modele</span></div><div class="pb">
+          <div class="grid3">
+            <label>Tache <span class="ht" title="detect = localiser les vetements (rectangles)&#10;classify = distinguer les types (t-shirt, jeanâ€¦) par categorie&#10;attribute = distinguer les attributs (manche_courteâ€¦) par type">&#9432;</span><select id="trainTask"><option value="detect" selected>detect</option><option value="classify">classify (stack)</option><option value="attribute">attribute (typeâ†’attr)</option></select></label>
+            <label>Categorie stack <span class="ht" title="La categorie de vetement a entrainer (haut, bas, robeâ€¦).&#10;Utilise pour classify et attribute uniquement.">&#9432;</span><select id="stackKind"></select></label>
+            <label>Type <span class="ht" title="Le type precis a entrainer pour les attributs.&#10;Ex: t-shirt, jean, sneakerâ€¦&#10;Utilise uniquement pour la tache attribute.">&#9432;</span><select id="stackType"></select></label>
+          </div>
+          <div class="grid3">
+            <label>Modele de base <span class="ht" title="Le modele pre-entraine utilise comme point de depart.&#10;&#10;â€¢ n (nano) â†’ le plus rapide, le moins precis&#10;â€¢ s (small) â†’ bon compromis pour tester&#10;â€¢ m (medium) â†’ equilibre vitesse/precision&#10;â€¢ l (large) â†’ precis, GPU 6GB+ recommande&#10;â€¢ x (extra) â†’ le plus precis, GPU 8GB+, 2-3x plus lent que n&#10;&#10;â± Impact : x est ~4x plus lent que n par epoch">&#9432;</span><select id="trainModel"></select></label>
+            <label>Epochs <span class="ht" title="Nombre de passages complets sur le dataset.&#10;&#10;â€¢ 10-20 â†’ test rapide, resultats approximatifs&#10;â€¢ 30-50 â†’ bon pour petit/moyen dataset&#10;â€¢ 100-300 â†’ dataset large, meilleure precision&#10;&#10;â± Impact DIRECT : 100 epochs = 2x le temps de 50 epochs.&#10;C'est LE parametre qui impacte le plus la duree.">&#9432;</span><input id="epochs" type="number" min="1" max="1000" value="30"></label>
+            <label>Img Size <span class="ht" title="Taille (pixels) a laquelle les images sont redimensionnees.&#10;&#10;â€¢ 320 â†’ tres rapide, perd les details&#10;â€¢ 640 â†’ standard, bon compromis (recommande)&#10;â€¢ 800-1024 â†’ plus precis sur petits objets / vues obliques&#10;&#10;â± Impact : doubler la taille = ~4x plus de calcul par image.&#10;640â†’1024 ajoute ~60% au temps d'entrainement.">&#9432;</span><input id="trainImgsz" type="number" min="64" max="2048" value="640"></label>
+          </div>
+          <div class="grid3">
+            <label>Batch <span class="ht" title="Nombre d'images traitees en parallele par le GPU.&#10;&#10;â€¢ 4-8 â†’ peu de RAM GPU necessaire (2-4 GB)&#10;â€¢ 16 â†’ standard (6 GB GPU)&#10;â€¢ 32-64 â†’ GPU puissant (8-16 GB), plus stable&#10;&#10;â± Impact : batch plus grand = chaque epoch est plus rapide,&#10;mais necessite plus de memoire GPU.&#10;Si 'out of memory' â†’ reduire le batch.">&#9432;</span><input id="batch" type="number" min="1" max="512" value="16"></label>
+            <div></div><div></div>
+          </div>
+          <div style="background:rgba(47,156,149,.06);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;font-size:12px;line-height:1.7;color:#4e594f">
+            <strong>â± Resume impact sur le temps :</strong><br>
+            <strong>Epochs</strong> : Ã—2 epochs = Ã—2 temps &nbsp;|&nbsp;
+            <strong>Img Size</strong> : 640â†’1024 â‰ˆ +60% &nbsp;|&nbsp;
+            <strong>Modele</strong> : nâ†’x â‰ˆ Ã—4 &nbsp;|&nbsp;
+            <strong>Batch</strong> : â†‘ batch = â†“ temps/epoch (si GPU OK)<br>
+            <em>Exemple : 30 epochs Ã— yolo11n-cls Ã— 640px Ã— batch 16 â‰ˆ 5-15 min (GPU) | 100 epochs Ã— yolo11x-cls Ã— 1024px â‰ˆ 2-6h</em>
+          </div>
+          <div class="grid2"><button class="btn d" id="train" style="align-self:end">Lancer entrainement</button><div></div></div>
+          <div class="status" id="trainStatus"></div><pre id="trainLog">(aucun log)</pre>
+        </div></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Info -->
+  <div class="overlay" id="infoOverlay">
+    <div class="modal">
+      <div class="modal-head"><h2>Comment fonctionne le Dataset Builder ?</h2><button class="modal-close" id="closeInfo">&times;</button></div>
+      <div class="modal-body">
+
+        <h3>Principe general</h3>
+        <p>Ce systeme entraine des modeles d'IA a <strong>reconnaitre des vetements</strong> sur des photos. Il utilise <strong>3 niveaux d'apprentissage</strong> successifs, du plus general au plus precis :</p>
+
+        <table>
+          <thead><tr><th>Niveau</th><th>Tache</th><th>Ce que le modele apprend</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">1</span></td><td><strong>Detect</strong></td><td>Localiser chaque vetement sur la photo (dessiner un rectangle autour)</td><td>"Il y a un vetement ici et un autre la"</td></tr>
+            <tr><td><span class="tag o">2</span></td><td><strong>Classify (stack)</strong></td><td>Identifier le <em>type</em> de vetement dans chaque rectangle</td><td>"Celui-ci est un t-shirt, celui-la un jean"</td></tr>
+            <tr><td><span class="tag r">3</span></td><td><strong>Attribute</strong></td><td>Reconnaitre les <em>caracteristiques</em> precises de chaque type</td><td>"Ce t-shirt est a manche courte, ce jean est slim"</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Etape 1 &mdash; Annoter les images</h3>
+        <ul>
+          <li><strong>Importer</strong> des images dans le dossier <code>a_traiter</code> (ou via le bouton import)</li>
+          <li>Cliquer sur une image dans la liste, puis <strong>Analyser</strong> : l'IA detecte automatiquement les vetements</li>
+          <li>Pour chaque rectangle (bbox), verifier / corriger les colonnes :
+            <table>
+              <tr><th>Colonne</th><th>Role</th><th>Exemple</th></tr>
+              <tr><td><strong>Classe</strong></td><td>ID numerique du modele de detection</td><td>0</td></tr>
+              <tr><td><strong>Nom</strong></td><td>Categorie globale (kind)</td><td>haut, bas, robe, chaussure, accessoire</td></tr>
+              <tr><td><strong>Type</strong></td><td>Sous-categorie precise</td><td>t-shirt, jean, sneaker...</td></tr>
+              <tr><td><strong>Attribut</strong></td><td>Caracteristique du type</td><td>manche_courte, slim, montante...</td></tr>
+            </table>
+          </li>
+          <li>Cocher <strong>Annotation validee</strong> puis <strong>Enregistrer</strong></li>
+        </ul>
+
+        <h3>Travail a plusieurs (multi-appareils) sans doublons</h3>
+        <p>Plusieurs personnes peuvent contribuer en meme temps, mais il faut <strong>se repartir les images</strong>.</p>
+        <p style="background:rgba(214,64,69,.08);border:1px solid rgba(214,64,69,.25);border-radius:8px;padding:10px 12px;color:#7a1f25"><strong>Attention :</strong> il n'y a pas encore de verrou automatique par image. Si 2 personnes modifient la meme image, la derniere sauvegarde remplace la precedente.</p>
+        <ul>
+          <li>Utiliser des <strong>sous-dossiers de lot</strong> dans <code>a_traiter</code> (ex: <code>lot_001</code>, <code>lot_002</code>)</li>
+          <li><strong>1 lot = 1 personne</strong> a la fois</li>
+          <li>Utiliser le champ <strong>Sous-dossier</strong> pendant l'import pour ranger les images au bon endroit</li>
+          <li>Cliquer <strong>Actualiser images</strong> au debut de la session et apres une pause</li>
+          <li>Designer une seule personne pour <strong>Auto-annoter bbox manquantes</strong> (par lot ou globalement)</li>
+          <li>Ajouter des initiales dans <strong>Note annotation</strong> pour tracer les corrections (ex: <code>AB - type+attr verifies</code>)</li>
+          <li>Utiliser <strong>Archiver validees</strong> pour retirer les images finies de la liste active</li>
+        </ul>
+
+        <h3>Etape 2 &mdash; Exporter le dataset</h3>
+        <ul>
+          <li><strong>detect</strong> : exporte les rectangles (bbox) au format YOLO pour le niveau 1</li>
+          <li><strong>stack</strong> : decoupe chaque vetement et le range par type &rarr; niveau 2<br><code>classify/haut/train/t-shirt/img.jpg</code></li>
+          <li><strong>attribute</strong> : decoupe chaque vetement et le range par attribut &rarr; niveau 3<br><code>attribute/haut/t-shirt/train/manche_courte/img.jpg</code></li>
+          <li><strong>all</strong> : fait les 3 exports d'un coup</li>
+        </ul>
+
+        <h3>Etape 3 &mdash; Entrainer un modele</h3>
+        <ul>
+          <li><strong>detect</strong> : entraine le modele global de detection (rectangles)</li>
+          <li><strong>classify</strong> : choisir une categorie (ex: <em>haut</em>) &rarr; entraine a distinguer les types (t-shirt, polo, chemise...)</li>
+          <li><strong>attribute</strong> : choisir une categorie + un type (ex: <em>haut</em> / <em>t-shirt</em>) &rarr; entraine a distinguer les attributs (manche_courte, manche_longue...)</li>
+        </ul>
+        <p>Le modele de base (<code>yolo11n-cls.pt</code>, etc.) sert de point de depart. Plus on met d'<strong>epochs</strong>, plus l'entrainement est long mais potentiellement precis.</p>
+
+        <h3>Schema recapitulatif</h3>
+        <pre style="background:#1f2421;color:#c9f4e1;padding:14px;border-radius:8px;font-size:13px;line-height:1.5">
+  Photo
+    |
+    v
+  [Niveau 1 - DETECT]  "Ou sont les vetements ?"  --> rectangles
+    |
+    v  (crop de chaque rectangle)
+  [Niveau 2 - CLASSIFY]  "Quel type ?"  --> t-shirt, jean, sneaker...
+    |
+    v
+  [Niveau 3 - ATTRIBUTE]  "Quelles caracteristiques ?"  --> manche_courte, slim...
+        </pre>
+
+        <h3>Conseils</h3>
+        <ul>
+          <li>Commencer par annoter et entrainer le <strong>niveau 1 (detect)</strong> avec au moins 50-100 images</li>
+          <li>Puis remplir les <strong>Type</strong> et entrainer le <strong>niveau 2 (classify)</strong> par categorie</li>
+          <li>Enfin remplir les <strong>Attribut</strong> et entrainer le <strong>niveau 3 (attribute)</strong> type par type</li>
+          <li>Les champs Type et Attribut proposent des suggestions automatiques selon la taxonomie</li>
+        </ul>
+
+        <h3>Nombre d'images recommande par niveau</h3>
+        <table>
+          <thead><tr><th>Niveau</th><th>Minimum viable</th><th>Bon dataset</th><th>Dataset optimal</th><th>Precision</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag">1</span> Detect</td><td>50 images</td><td>200 images</td><td>500+ images</td><td>Total d'images annotees avec rectangles (toutes categories confondues)</td></tr>
+            <tr><td><span class="tag o">2</span> Classify</td><td>30 / type</td><td>80 / type</td><td>200+ / type</td><td>Images par type <em>dans chaque categorie</em> (ex: 80 images de t-shirt, 80 de polo, etc. dans "haut")</td></tr>
+            <tr><td><span class="tag r">3</span> Attribute</td><td>20 / attribut</td><td>50 / attribut</td><td>150+ / attribut</td><td>Images par attribut <em>dans chaque type</em> (ex: 50 images de t-shirt manche_courte, 50 manche_longue)</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:13px;color:#4e594f"><strong>Astuce :</strong> mieux vaut un petit dataset equilibre (meme nombre d'images par classe) qu'un gros dataset desequilibre. Si vous avez 200 t-shirts mais 5 polos, le modele sera biaise vers les t-shirts.</p>
+
+        <h3>Estimation pour un dataset complet</h3>
+        <div id="infoDatasetEstimate" style="font-size:13px;color:#4e594f">(chargement...)</div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const st={images:[],classes:[],models:[],stackModels:[],stackKinds:[],taxonomy:{},defaults:{detectModel:null,stackModel:null},cur:null,curIdx:-1,w:0,h:0,req:null,items:[],selIdx:-1,training:null,progress:null,filter:"all",clientId:null,claimUntil:null};
+    const el={
+      list:document.getElementById("list"),count:document.getElementById("count"),dir:document.getElementById("dir"),
+      progressInfo:document.getElementById("progressInfo"),uploadFiles:document.getElementById("uploadFiles"),uploadSubdir:document.getElementById("uploadSubdir"),uploadOverwrite:document.getElementById("uploadOverwrite"),uploadStatus:document.getElementById("uploadStatus"),
+      fileInfo:document.getElementById("fileInfo"),img:document.getElementById("img"),wrap:document.getElementById("wrap"),tbody:document.getElementById("tbody"),
+      annotStatus:document.getElementById("annotStatus"),expStatus:document.getElementById("expStatus"),trainStatus:document.getElementById("trainStatus"),trainLog:document.getElementById("trainLog"),
+      conf:document.getElementById("conf"),imgsz:document.getElementById("imgsz"),approved:document.getElementById("approved"),note:document.getElementById("note"),
+      dsName:document.getElementById("dsName"),ratio:document.getElementById("ratio"),exportMode:document.getElementById("exportMode"),includeUnapproved:document.getElementById("includeUnapproved"),
+      trainTask:document.getElementById("trainTask"),stackKind:document.getElementById("stackKind"),stackType:document.getElementById("stackType"),trainModel:document.getElementById("trainModel"),epochs:document.getElementById("epochs"),trainImgsz:document.getElementById("trainImgsz"),batch:document.getElementById("batch")
+    };
+    const esc=(v)=>String(v??"").replace(/[<>&"]/g,(c)=>({"<":"&lt;",">":"&gt;","&":"&amp;","\"":"&quot;"}[c]));
+    async function api(url,opt={}){const r=await fetch(url,opt);let d=null;try{d=await r.json()}catch(_){d=null}if(!r.ok)throw new Error(d&&d.error?d.error:`Erreur API ${r.status}`);return d}
+    function ensureClientId(){if(st.clientId)return st.clientId;const k="dataset_builder_client_id";let v="";try{v=String(localStorage.getItem(k)||"").trim()}catch(_){v=""}if(!v){v=`client_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}`;try{localStorage.setItem(k,v)}catch(_){}}st.clientId=v;return v}
+    function withClient(url){const cid=encodeURIComponent(ensureClientId());return url+(url.includes("?")?"&":"?")+`client_id=${cid}`}
+    function pickNextAvailableIndex(startIdx=0){if(!st.images.length)return-1;for(let i=Math.max(0,startIdx);i<st.images.length;i++){if(!st.images[i]?.claimed_by_other)return i}for(let i=0;i<Math.max(0,startIdx)&&i<st.images.length;i++){if(!st.images[i]?.claimed_by_other)return i}return st.images.length?Math.max(0,Math.min(startIdx,st.images.length-1)):-1}
+    async function claimImage(filename,previousFilename=null){const cid=ensureClientId();const r=await fetch("/dataset/api/claim-image",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename,client_id:cid,previous_filename:previousFilename||null})});let d=null;try{d=await r.json()}catch(_){d=null}if(r.status===409&&d){return{ok:false,...d}}if(!r.ok)throw new Error(d&&d.error?d.error:`Erreur API ${r.status}`);return{ok:true,...(d||{})}}
+    function opts(selected){const s=String(selected??"");const base=st.classes.map(c=>`<option value="${esc(c.id)}" ${String(c.id)===s?"selected":""}>${esc(c.id)} - ${esc(c.name)}</option>`);if(s!==""&&!st.classes.some(c=>String(c.id)===s))base.unshift(`<option value="${esc(s)}" selected>${esc(s)} - custom</option>`);return base.join("")}
+    function getKind(name){const n=String(name||"").toLowerCase().trim();if(!n)return"autre";for(const[k,cat]of Object.entries(st.taxonomy||{})){if(String(k).toLowerCase()===n)return k;if(String(cat?.label||"").toLowerCase()===n)return k}for(const[k,cat]of Object.entries(st.taxonomy||{})){for(const t of(cat.types||[])){const tid=String(t.id||"").toLowerCase();const tlab=String(t.label||"").toLowerCase();if(tid===n||tlab===n||n.includes(tid))return k}}if(/dress|robe|combinaison|combishort|salopette|jumpsuit/.test(n))return"robe";if(/haut|topwear|t-?shirt|chemise|polo|pull|sweat|hoodie|veste|jacket|blazer|manteau|coat|blouson|gilet|cardigan|d[e??]bardeur|crop|top|body|blouse|tunique|maillot|parka|doudoune|bomber/.test(n))return"haut";if(/bas|bottomwear|jean|denim|pants?|pantalon|short|skirt|jupe|jogging|jogger|legging|bermuda|cargo|sarouel|chino|survetement/.test(n))return"bas";if(/shoes?|sneaker|basket|bottes?|bottine|sandal|escarpin|mocassin|loafer|derby|mule|tong|espadrille|chaussure|claquette|ballerine|sabot/.test(n))return"chaussure";if(/accessoire|accessories|bag|sac|ceinture|belt|[e??]charpe|scarf|foulard|chapeau|hat|casquette|bonnet|lunette|montre|watch|collier|bracelet|boucle|bague|gant|cravate|n[o??]ud|parapluie|portefeuille|sacoche|pochette|bijou/.test(n))return"accessoire";return"autre"}
+    function typeOpts(kind,selected){const s=String(selected||"").trim();const sl=s.toLowerCase();const cat=st.taxonomy[kind];const types=cat?(cat.types||[]):[];const out=[`<option value="" ${!s?"selected":""}>-- type --</option>`];if(s&&!types.some(t=>String(t.id||"").toLowerCase()===sl))out.push(`<option value="${esc(s)}" selected>${esc(s)} (custom)</option>`);for(const t of types){const tid=String(t.id||"");out.push(`<option value="${esc(tid)}" ${tid.toLowerCase()===sl?"selected":""}>${esc(t.label||tid)}</option>`)}return out.join("")}
+    function attrOpts(kind,typeId,selected){const s=String(selected||"").trim();const sl=s.toLowerCase();const tl=String(typeId||"").trim().toLowerCase();const cat=st.taxonomy[kind];const types=cat?(cat.types||[]):[];const t=types.find(x=>String(x.id||"").toLowerCase()===tl||String(x.label||"").toLowerCase()===tl);const attrs=t?(t.attributes||[]):[];const out=[`<option value="" ${!s?"selected":""}>-- attribut --</option>`];if(s&&!attrs.some(a=>String(a).toLowerCase()===sl))out.push(`<option value="${esc(s)}" selected>${esc(s)} (custom)</option>`);for(const a of attrs){const av=String(a);out.push(`<option value="${esc(av)}" ${av.toLowerCase()===sl?"selected":""}>${esc(av)}</option>`)}return out.join("")}
+    function sanitize(){const maxX=Math.max(1,Number(st.w||1)),maxY=Math.max(1,Number(st.h||1));const out=[];for(const it of st.items){let [x1,y1,x2,y2]=it.bbox.map(Number);if(![x1,y1,x2,y2].every(Number.isFinite))continue;x1=Math.max(0,Math.min(maxX,x1));y1=Math.max(0,Math.min(maxY,y1));x2=Math.max(0,Math.min(maxX,x2));y2=Math.max(0,Math.min(maxY,y2));if(x2<=x1||y2<=y1)continue;out.push({prediction_id:it.prediction_id||null,class_id:Math.max(0,Number(it.class_id||0)),class_name:String(it.class_name||`class_${it.class_id||0}`).trim(),subcategory:String(it.subcategory||"").trim()||null,attribute:String(it.attribute||"").trim()||null,bbox:[x1,y1,x2,y2]})}return out}
+    function markSelectedRow(){for(const tr of el.tbody.querySelectorAll("tr[data-row]")){const i=Number(tr.dataset.row);tr.classList.toggle("sel",Number.isFinite(i)&&i===st.selIdx)}}
+    function renderOverlay(){for(const n of el.wrap.querySelectorAll(".box"))n.remove();if(!st.cur||!st.w||!st.h||!el.img.clientWidth||!el.img.clientHeight)return;const sx=el.img.clientWidth/st.w,sy=el.img.clientHeight/st.h;const maxX=Math.max(1,Number(st.w||1)),maxY=Math.max(1,Number(st.h||1));for(let i=0;i<st.items.length;i++){const it=st.items[i];let [x1,y1,x2,y2]=(it.bbox||[]).map(Number);if(![x1,y1,x2,y2].every(Number.isFinite))continue;x1=Math.max(0,Math.min(maxX,x1));y1=Math.max(0,Math.min(maxY,y1));x2=Math.max(0,Math.min(maxX,x2));y2=Math.max(0,Math.min(maxY,y2));if(x2<=x1||y2<=y1)continue;const d=document.createElement("div");d.className="box"+(i%2?" alt":"")+(i===st.selIdx?" sel":"");d.style.left=`${x1*sx}px`;d.style.top=`${y1*sy}px`;d.style.width=`${Math.max(1,(x2-x1)*sx)}px`;d.style.height=`${Math.max(1,(y2-y1)*sy)}px`;d.textContent=`${it.class_name}${it.subcategory?" / "+it.subcategory:""}${it.attribute?" ("+it.attribute+")":""} [${Math.round(x1)},${Math.round(y1)},${Math.round(x2)},${Math.round(y2)}]`;el.wrap.appendChild(d)}}
+    function renderTable(){el.tbody.innerHTML="";if(!st.items.length){el.tbody.innerHTML='<tr><td colspan="9"><em>Aucune bbox.</em></td></tr>';st.selIdx=-1}else st.items.forEach((it,i)=>{const tr=document.createElement("tr");tr.dataset.row=String(i);if(i===st.selIdx)tr.classList.add("sel");let kn=getKind(it.class_name);if(kn==="autre"&&it.subcategory)kn=getKind(it.subcategory);tr.innerHTML=`<td><select data-f="class_id" data-i="${i}">${opts(it.class_id)}</select></td><td><input data-f="class_name" data-i="${i}" list="dl_kinds" value="${esc(it.class_name)}"></td><td><select data-f="subcategory" data-i="${i}">${typeOpts(kn,it.subcategory||"")}</select></td><td><select data-f="attribute" data-i="${i}">${attrOpts(kn,it.subcategory||"",it.attribute||"")}</select></td><td><input data-f="x1" data-i="${i}" type="number" step="1" value="${esc(it.bbox[0])}"></td><td><input data-f="y1" data-i="${i}" type="number" step="1" value="${esc(it.bbox[1])}"></td><td><input data-f="x2" data-i="${i}" type="number" step="1" value="${esc(it.bbox[2])}"></td><td><input data-f="y2" data-i="${i}" type="number" step="1" value="${esc(it.bbox[3])}"></td><td><button class="btn g" data-a="rm" data-i="${i}">Suppr</button></td>`;el.tbody.appendChild(tr)});markSelectedRow();renderOverlay()}
+    function filterMatch(it){const f=st.filter;if(f==="all")return true;if(f==="no-bbox")return!it.level1;if(f==="no-type")return it.level1&&!it.level2;if(f==="no-attr")return it.level1&&!it.level3;if(f==="complete")return it.level1&&it.level2&&it.level3;if(f==="approved")return!!it.approved;return true}
+    function lvlBadge(ok,label){return`<span class="lvl ${ok?"ok":"miss"}">${label}${ok?" âœ“":" âœ—"}</span>`}
+    function renderLevelSummary(){const imgs=st.images;const total=imgs.length;const l1=imgs.filter(i=>i.level1).length;const l2=imgs.filter(i=>i.level2).length;const l3=imgs.filter(i=>i.level3).length;const approved=imgs.filter(i=>i.approved).length;const complete=imgs.filter(i=>i.level1&&i.level2&&i.level3).length;document.getElementById("levelSummary").innerHTML=`<strong>Niveaux :</strong> Detect: ${l1}/${total} | Type: ${l2}/${total} | Attr: ${l3}/${total} | Completes: ${complete} | Validees: ${approved}`}
+    function renderImages(){
+      const filtered=st.images.filter(filterMatch);
+      el.count.textContent=`${filtered.length}/${st.images.length}`;
+      el.list.innerHTML="";
+      renderLevelSummary();
+      if(!filtered.length){
+        el.list.innerHTML=`<div class="status">${st.images.length?'Aucune image ne correspond au filtre.':'Aucune image dans <span class="mono">a_traiter</span>.'}</div>`;
+        return;
+      }
+      filtered.forEach((it)=>{
+        const realIdx=st.images.indexOf(it);
+        const d=document.createElement("div");
+        const claimedByOther=!!it.claimed_by_other;
+        const claimedBySelf=!!it.claimed_by_self;
+        d.className="item"+(st.cur===it.filename?" active":"");
+        if(claimedByOther)d.style.opacity="0.65";
+        let badges=it.items_count>0?`${lvlBadge(it.level1,"L1")} ${lvlBadge(it.level2,"L2")} ${lvlBadge(it.level3,"L3")}`:`<span class="lvl na">non annotee</span>`;
+        if(claimedByOther)badges=`<span class="lvl miss">en cours ailleurs</span> `+badges;
+        else if(claimedBySelf)badges=`<span class="lvl ok">en cours ici</span> `+badges;
+        else if(it.claimed)badges=`<span class="lvl na">reservee</span> `+badges;
+        if(it.pending_download){const ds=String(it.download_status||"pending");const txt=ds==="failed"?"download erreur":(ds==="downloading"?"telechargement...":"download en attente");badges=`<span class="lvl ${ds==='failed'?'miss':'na'}">${esc(txt)}</span> `+badges}
+        d.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:12px;word-break:break-all">${esc(it.filename)}</strong></div><div class="chips" style="margin-top:3px">${badges}${it.approved?'<span class="lvl ok">validee</span>':""} <span class="chip">${it.items_count||0} bbox${it.missing_type?` | ${it.missing_type} sans type`:""}${it.missing_attr?` | ${it.missing_attr} sans attr`:""}</span></div>`;
+        d.onclick=()=>selectImage(realIdx);
+        el.list.appendChild(d);
+      });
+    }
+    function renderProgressInfo(){const p=st.progress||{},proc=p.processing||{},tot=p.totals||{};const total=Number(proc.images_total??tot.images_total??0);const remaining=Number(proc.images_remaining??tot.images_pending??0);const approvedImages=Number(proc.images_approved??tot.images_approved??0);const approvedBboxes=Number(tot.bboxes_approved??0);el.progressInfo.textContent=`Restant: ${remaining}/${total} | Dataset: ${approvedImages} images, ${approvedBboxes} bbox`}
+    function fmtEta(sec){if(sec===null||sec===undefined)return"n/a";const s=Math.max(0,Math.floor(Number(sec)||0));const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=s%60;if(h>0)return`${h}h ${m}m`;if(m>0)return`${m}m ${r}s`;return`${r}s`}
+    function renderTrain(){const t=st.training||{},p=st.progress||{},n=p.new_since_last_training||{},last=p.last_completed_training_at;const cur=Number(t.current_epoch||0),tot=Number(t.total_epochs||0),pct=Number.isFinite(Number(t.progress_percent))?Number(t.progress_percent):null;const prog=tot>0?`<br><strong>Progression:</strong> ${esc(cur)}/${esc(tot)} (${esc((pct!==null?pct:(cur*100/Math.max(tot,1))).toFixed(1))}%)`:"";const eta=t.status==="running"?`<br><strong>Duree restante estimee:</strong> ${esc(fmtEta(t.eta_seconds))}${t.estimated_finish_at?` (fin estimee ${esc(t.estimated_finish_at)})`:""}`:"";const lastText=last?`<br><strong>Dernier entrainement termine:</strong> ${esc(last)}`:"<br><strong>Dernier entrainement termine:</strong> jamais";const newText=`<br><strong>Nouvelles data depuis ce training:</strong> ${esc(n.images_approved||0)} images approuvees / ${esc(n.bboxes_approved||0)} bbox`;el.trainStatus.innerHTML=`<strong>Statut:</strong> ${esc(t.status||"idle")} ${t.run_id?`| <span class="mono">run_id=${esc(t.run_id)}</span>`:""} ${t.error?`<br><span style="color:#d64045">Erreur: ${esc(t.error)}</span>`:""}${prog}${eta}${lastText}${newText}`}
+    function setInfo(){el.fileInfo.textContent=st.cur?`${st.cur} (${st.w}x${st.h})`:"Aucune image"}
+    function syncTrainOptions(){const task=String(el.trainTask.value||"detect");const isClsLike=task==="classify"||task==="attribute";const choices=(isClsLike?st.stackModels:st.models)||[];const fallback=(isClsLike?st.defaults.stackModel:st.defaults.detectModel)||"";const selectedCurrent=String(el.trainModel.value||"");const selected=choices.includes(selectedCurrent)?selectedCurrent:(choices.includes(fallback)?fallback:(choices[0]||fallback||""));const merged=[...choices];if(selected&& !merged.includes(selected))merged.unshift(selected);el.trainModel.innerHTML=merged.map(m=>`<option value="${esc(m)}" ${String(m)===String(selected)?"selected":""}>${esc(m)}</option>`).join("");el.stackKind.disabled=!isClsLike;el.stackType.disabled=task!=="attribute";syncTypeOptions()}
+    function syncTypeOptions(){const kind=String(el.stackKind.value||"");const cat=st.taxonomy[kind];const types=(cat?(cat.types||[]):[]);const prev=String(el.stackType.value||"");el.stackType.innerHTML=types.map(t=>`<option value="${esc(t.id)}" ${t.id===prev?"selected":""}>${esc(t.label)}</option>`).join("")}
+    async function loadConfig(){const d=await api(withClient("/dataset/api/config"));st.images=d.images||[];st.classes=d.config?.model_classes||[];st.models=d.config?.model_choices||[];st.stackModels=d.config?.stack_model_choices||[];st.stackKinds=d.config?.stack_kinds||[];st.taxonomy=d.config?.clothing_taxonomy||{};st.defaults.detectModel=d.config?.default_model_type||null;st.defaults.stackModel=d.config?.default_stack_model_type||null;st.training=d.training||{};st.progress=d.dataset_progress||{};el.dir.textContent=d.config?.to_process_dir?`a_traiter: ${d.config.to_process_dir}`:"";el.stackKind.innerHTML=st.stackKinds.map(k=>`<option value="${esc(k)}">${esc(k)}</option>`).join("");let dlk=document.getElementById("dl_kinds");if(!dlk){dlk=document.createElement("datalist");dlk.id="dl_kinds";document.body.appendChild(dlk)}dlk.innerHTML=Object.keys(st.taxonomy).map(k=>`<option value="${esc(k)}">`).join("");syncTrainOptions();renderImages();renderProgressInfo();renderTrain();if(!st.cur&&st.images.length){const n=pickNextAvailableIndex(0);if(n>=0)await selectImage(n)}}
+    async function refreshImages(){const d=await api(withClient("/dataset/api/images"));st.images=d.images||[];if(st.cur)st.curIdx=st.images.findIndex(i=>i.filename===st.cur);renderImages();const status=await api("/dataset/api/train/status");st.training=status.training||{};st.progress=status.dataset_progress||{};renderProgressInfo();renderTrain()}
+    async function uploadImages(){const files=Array.from(el.uploadFiles.files||[]);if(!files.length)throw new Error("Selectionne au moins une image.");el.uploadStatus.textContent="Import en cours...";const fd=new FormData();for(const f of files)fd.append("files",f,f.name);const subdir=String(el.uploadSubdir.value||"").trim();if(subdir)fd.append("subdir",subdir);if(el.uploadOverwrite.checked)fd.append("overwrite","true");const d=await api("/dataset/api/upload",{method:"POST",body:fd});const s=d.summary||{};const saved=Number(s.saved_count||0),received=Number(s.received_count||0),skipped=Number(s.skipped_count||0);el.uploadStatus.textContent=`Import termine: ${saved}/${received} fichier(s) ajoute(s)${skipped>0?`, ${skipped} ignore(s)`:""}.`;el.uploadFiles.value="";await refreshImages();if(!st.cur&&st.images.length){const n=pickNextAvailableIndex(0);if(n>=0)await selectImage(n)}}
+    async function selectImage(i){
+      if(i<0||i>=st.images.length)return;
+      const target=st.images[i];
+      if(!target||!target.filename)return;
+      const targetFilename=String(target.filename);
+      const previousFilename=(st.cur&&st.cur!==targetFilename)?st.cur:null;
+
+      try{
+        const claim=await claimImage(targetFilename,previousFilename);
+        if(!claim.ok){
+          st.claimUntil=null;
+          el.annotStatus.textContent=claim.error||"Image deja en cours ailleurs.";
+          await refreshImages().catch(()=>{});
+          let nextIdx=-1;
+          const suggested=String(claim.suggested_filename||"").trim();
+          if(suggested)nextIdx=st.images.findIndex(x=>x.filename===suggested);
+          if(nextIdx<0){
+            const currentIdx=st.images.findIndex(x=>x.filename===targetFilename);
+            nextIdx=pickNextAvailableIndex((currentIdx>=0?currentIdx:i)+1);
+          }
+          if(nextIdx>=0&&st.images[nextIdx]&&st.images[nextIdx].filename!==targetFilename){
+            await selectImage(nextIdx);
+          }
+          return;
+        }
+        st.claimUntil=claim&&claim.claim?claim.claim.expires_at:null;
+      }catch(err){
+        el.annotStatus.textContent=err&&err.message?err.message:String(err);
+        return;
+      }
+
+      const resolvedIdx=st.images.findIndex(x=>x.filename===targetFilename);
+      st.curIdx=resolvedIdx>=0?resolvedIdx:i;
+      st.cur=targetFilename;
+      st.selIdx=-1;
+      el.annotStatus.textContent=target.pending_download?"Telechargement + pre-annotation (bot1) ...":"";
+      renderImages();
+      el.img.src=`/dataset/api/image/${encodeURIComponent(st.cur).replace(/%2F/g,"/")}?t=${Date.now()}`;
+      const saved=await api(`/dataset/api/annotation?filename=${encodeURIComponent(st.cur)}`);
+      if(saved.annotation){
+        st.w=Number(saved.annotation.image_width||0);
+        st.h=Number(saved.annotation.image_height||0);
+        st.items=(saved.annotation.items||[]).map(it=>({prediction_id:it.prediction_id||null,class_id:Number(it.class_id||0),class_name:String(it.class_name||`class_${it.class_id||0}`),subcategory:it.subcategory||"",attribute:it.attribute||"",bbox:[...it.bbox]}));
+        st.selIdx=st.items.length?0:-1;
+        st.req=saved.annotation.request_id||null;
+        el.approved.checked=!!saved.annotation.approved;
+        el.note.value=saved.annotation.note||"";
+        setInfo();
+        renderTable();
+        return;
+      }
+      el.approved.checked=false;
+      el.note.value="";
+      await analyze();
+    }
+    async function analyze(){if(!st.cur)return;el.annotStatus.textContent="Analyse en cours...";const d=await api("/dataset/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:st.cur,conf:Number(el.conf.value),imgsz:Number(el.imgsz.value)})});st.req=d.request_id||null;st.w=Number(d.image_width||0);st.h=Number(d.image_height||0);st.items=(d.items||[]).map(it=>({prediction_id:it.prediction_id||null,class_id:Number(it.class_id||0),class_name:String(it.class_name||`class_${it.class_id||0}`),subcategory:it.subcategory||"",attribute:it.attribute||"",bbox:[...it.bbox]}));st.selIdx=st.items.length?0:-1;el.annotStatus.textContent=`${st.items.length} bbox detectee(s).`;setInfo();renderTable()}
+    function addRow(){const cid=st.classes.length?Number(st.classes[0].id):0;const cname=st.classes.length?String(st.classes[0].name):"class_0";const w=Math.max(20,Math.round((st.w||640)*.25)),h=Math.max(20,Math.round((st.h||480)*.25));st.items.push({prediction_id:null,class_id:cid,class_name:cname,subcategory:"",attribute:"",bbox:[10,10,10+w,10+h]});st.selIdx=st.items.length-1;renderTable()}
+    async function save(){if(!st.cur)throw new Error("Selectionne une image.");if(!st.w||!st.h)throw new Error("Dimensions image inconnues.");const d=await api("/dataset/api/annotation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({filename:st.cur,image_width:st.w,image_height:st.h,request_id:st.req,source:"dataset_builder",model_type:"detect",approved:el.approved.checked,note:String(el.note.value||"").trim()||null,items:sanitize()})});await refreshImages();await refreshTrain();return d}
+    async function saveNext(){const d=await save();el.annotStatus.textContent=d.message||"Annotation enregistree.";const n=pickNextAvailableIndex(st.curIdx+1);if(n>=0&&n<st.images.length)await selectImage(n)}
+    async function exportDataset(){el.expStatus.textContent="Export en cours...";const d=await api("/dataset/api/export",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dataset_name:String(el.dsName.value||"").trim(),train_ratio:Number(el.ratio.value),include_unapproved:el.includeUnapproved.checked,export_mode:String(el.exportMode.value||"detect")})});const s=d.summary||{};const detect=s.detect?.counts||null;const stackKinds=s.stack?.kinds?Object.keys(s.stack.kinds):[];const attrTypes=s.attribute?.types?Object.keys(s.attribute.types):[];let msg=`<strong>${esc(d.message||"Export OK")}</strong>`;if(detect)msg+=`<br>Detect: train=${esc(detect.train_images||0)} img (${esc(detect.train_labels||0)} labels), val=${esc(detect.val_images||0)} img (${esc(detect.val_labels||0)} labels)`;if(stackKinds.length)msg+=`<br>Stack datasets: ${esc(stackKinds.join(", "))}`;if(attrTypes.length)msg+=`<br>Attribute datasets: ${esc(attrTypes.join(", "))}`;if(!detect&&!stackKinds.length&&!attrTypes.length)msg+=`<br>Mode: ${esc(s.export_mode||"")}`;el.expStatus.innerHTML=msg}
+    async function train(){el.trainStatus.textContent="Lancement en cours...";const task=String(el.trainTask.value||"detect");const isClsLike=task==="classify"||task==="attribute";const d=await api("/dataset/api/train",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dataset_name:String(el.dsName.value||"").trim(),task,stack_kind:isClsLike?String(el.stackKind.value||"").trim():null,stack_type:task==="attribute"?String(el.stackType.value||"").trim():null,model_type:el.trainModel.value,epochs:Number(el.epochs.value),imgsz:Number(el.trainImgsz.value),batch:Number(el.batch.value)})});st.training=d.training;renderTrain();el.trainLog.textContent="Entrainement demarre..."}
+    async function refreshTrain(){const d=await api("/dataset/api/train/status");st.training=d.training||{};st.progress=d.dataset_progress||{};renderProgressInfo();renderTrain();const lg=await api("/dataset/api/train/log?tail_lines=120");el.trainLog.textContent=lg.log_tail||"(aucun log)"}
+    let liveTickBusy=false;
+    async function heartbeatCurrentClaim(){if(!st.cur)return;try{const d=await claimImage(st.cur,null);if(d&&d.ok&&d.claim)st.claimUntil=d.claim.expires_at||st.claimUntil;else if(d&&!d.ok)st.claimUntil=null}catch(_){}}
+    async function refreshImagesLive(){const prevCur=st.cur;const d=await api(withClient("/dataset/api/images"));st.images=d.images||[];if(prevCur)st.curIdx=st.images.findIndex(i=>i.filename===prevCur);renderImages();if(prevCur&&st.curIdx<0){st.claimUntil=null;const n=pickNextAvailableIndex(0);if(n>=0){el.annotStatus.textContent="Image retiree/prise, passage a une autre image...";await selectImage(n)}else{st.cur=null;st.curIdx=-1;st.selIdx=-1;st.items=[];st.w=0;st.h=0;setInfo();renderTable()}}}
+    async function liveTick(){if(liveTickBusy)return;liveTickBusy=true;try{await heartbeatCurrentClaim();await refreshImagesLive()}finally{liveTickBusy=false}}
+    el.img.onload=()=>renderOverlay();window.onresize=()=>renderOverlay();
+    el.tbody.oninput=(e)=>{const t=e.target;if(!(t instanceof HTMLInputElement||t instanceof HTMLSelectElement))return;const i=Number(t.dataset.i),f=t.dataset.f;if(!Number.isFinite(i)||!st.items[i])return;st.selIdx=i;const it=st.items[i];if(f==="class_id"){it.class_id=Number(t.value);if(t.selectedIndex>=0){const txt=t.options[t.selectedIndex].textContent||"";const p=txt.split(" - ");if(p.length>1){it.class_name=p.slice(1).join(" - ");const ni=el.tbody.querySelector(`input[data-f="class_name"][data-i="${i}"]`);if(ni)ni.value=it.class_name;let kn=getKind(it.class_name);if(kn==="autre"&&it.subcategory)kn=getKind(it.subcategory);const s1=el.tbody.querySelector(`select[data-f="subcategory"][data-i="${i}"]`);if(s1)s1.innerHTML=typeOpts(kn,it.subcategory);const s2=el.tbody.querySelector(`select[data-f="attribute"][data-i="${i}"]`);if(s2)s2.innerHTML=attrOpts(kn,it.subcategory,it.attribute)}}}else if(f==="class_name"){it.class_name=String(t.value||"").trim()||`class_${it.class_id}`;let kn=getKind(it.class_name);if(kn==="autre"&&it.subcategory)kn=getKind(it.subcategory);const s1=el.tbody.querySelector(`select[data-f="subcategory"][data-i="${i}"]`);if(s1)s1.innerHTML=typeOpts(kn,it.subcategory);const s2=el.tbody.querySelector(`select[data-f="attribute"][data-i="${i}"]`);if(s2)s2.innerHTML=attrOpts(kn,it.subcategory,it.attribute)}else if(f==="subcategory"){it.subcategory=String(t.value||"").trim()||"";let kn=getKind(it.class_name);if(kn==="autre"&&it.subcategory)kn=getKind(it.subcategory);const s2=el.tbody.querySelector(`select[data-f="attribute"][data-i="${i}"]`);if(s2)s2.innerHTML=attrOpts(kn,it.subcategory,it.attribute)}else if(f==="attribute"){it.attribute=String(t.value||"").trim()||""}else if(["x1","y1","x2","y2"].includes(f)){const v=Number(t.value);if(Number.isFinite(v)){const m={x1:0,y1:1,x2:2,y2:3};it.bbox[m[f]]=v}}markSelectedRow();renderOverlay()};
+    el.tbody.onchange=el.tbody.oninput;
+    el.tbody.onclick=(e)=>{const t=e.target;if(!(t instanceof HTMLElement))return;if(t.dataset.a==="rm"){const i=Number(t.dataset.i);if(Number.isFinite(i)){st.items.splice(i,1);if(st.selIdx>=st.items.length)st.selIdx=st.items.length-1;renderTable()}return}const tr=t.closest("tr[data-row]");if(!tr)return;const i=Number(tr.dataset.row);if(!Number.isFinite(i))return;st.selIdx=i;markSelectedRow();renderOverlay();};
+    el.trainTask.onchange=()=>syncTrainOptions();
+    el.stackKind.onchange=()=>syncTypeOptions();
+    function renderDatasetEstimate(){const tx=st.taxonomy;if(!tx||!Object.keys(tx).length){document.getElementById("infoDatasetEstimate").textContent="(taxonomie non chargee)";return}const PER_TYPE_GOOD=80,PER_ATTR_GOOD=50;let totalTypes=0,totalAttrs=0,rows=[];for(const[kind,cat]of Object.entries(tx)){const types=(cat.types||[]);const nTypes=types.length;totalTypes+=nTypes;let nAttrs=0;for(const t of types)nAttrs+=(t.attributes||[]).length;totalAttrs+=nAttrs;rows.push({kind,label:cat.label||kind,nTypes,nAttrs,imgClassify:nTypes*PER_TYPE_GOOD,imgAttribute:nAttrs*PER_ATTR_GOOD})}const totalClassify=rows.reduce((s,r)=>s+r.imgClassify,0);const totalAttribute=rows.reduce((s,r)=>s+r.imgAttribute,0);let h='<table><thead><tr><th>Categorie</th><th>Types</th><th>Attributs</th><th>Classify ('+PER_TYPE_GOOD+'/type)</th><th>Attribute ('+PER_ATTR_GOOD+'/attr)</th></tr></thead><tbody>';for(const r of rows)h+=`<tr><td><strong>${r.label}</strong></td><td>${r.nTypes}</td><td>${r.nAttrs}</td><td>~${r.imgClassify} crops</td><td>~${r.imgAttribute} crops</td></tr>`;h+=`<tr style="font-weight:700;background:rgba(47,156,149,.08)"><td>TOTAL</td><td>${totalTypes}</td><td>${totalAttrs}</td><td>~${totalClassify} crops</td><td>~${totalAttribute} crops</td></tr>`;h+='</tbody></table>';h+=`<p><strong>Detect :</strong> ~200 a 500 images annotees avec rectangles (toutes categories).</p>`;h+=`<p><strong>En pratique,</strong> vous n'avez pas besoin de couvrir TOUS les types/attributs. Concentrez-vous sur ceux que vous rencontrez reellement dans vos photos. Si vous n'utilisez que 10 types, il vous faut ~${10*PER_TYPE_GOOD} crops pour le niveau 2.</p>`;h+=`<p><strong>Crop = decoupe automatique.</strong> Une image avec 3 vetements genere 3 crops. Donc 200 photos peuvent generer 400-600 crops.</p>`;document.getElementById("infoDatasetEstimate").innerHTML=h}
+    document.getElementById("openInfo").onclick=()=>{renderDatasetEstimate();document.getElementById("infoOverlay").classList.add("open")};
+    document.getElementById("closeInfo").onclick=()=>document.getElementById("infoOverlay").classList.remove("open");
+    document.getElementById("infoOverlay").onclick=(e)=>{if(e.target===e.currentTarget)e.currentTarget.classList.remove("open")};
+    document.getElementById("filterBar").onclick=(e)=>{const btn=e.target.closest(".fbtn");if(!btn)return;const f=btn.dataset.filter;if(!f)return;st.filter=f;document.querySelectorAll("#filterBar .fbtn").forEach(b=>b.classList.toggle("active",b.dataset.filter===f));renderImages()};
+    document.getElementById("refresh").onclick=()=>refreshImages().catch(err=>el.annotStatus.textContent=err.message);
+    document.getElementById("prefetchNext").onclick=async()=>{const n=Math.max(1,Math.min(200,Number(document.getElementById("prefetchCount").value||20)||20));el.uploadStatus.textContent=`Prechargement des ${n} image(s) suivantes...`;try{const d=await api("/dataset/api/prefetch-next",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({count:n,start_after:st.cur||null})});const s=d.summary||{};let msg=`${esc(d.message||"Prechargement termine.")}`;msg+=` | Preparees: ${esc(s.prepared_count||0)}/${esc(s.selected_count||0)}`;if((s.failed_count||0)>0)msg+=` | Echecs: ${esc(s.failed_count||0)}`;if(s.pending_remaining!==undefined)msg+=` | Restant pending: ${esc(s.pending_remaining)}`;el.uploadStatus.innerHTML=msg;st.images=d.images||st.images;if(d.dataset_progress)st.progress=d.dataset_progress;renderImages();renderProgressInfo()}catch(err){el.uploadStatus.textContent=err.message}};
+    document.getElementById("upload").onclick=()=>uploadImages().catch(err=>el.uploadStatus.textContent=err.message);
+    document.getElementById("archive").onclick=async()=>{if(!confirm("Deplacer toutes les images validees vers a_traiter_archive/ ?\nElles ne seront plus affichees ici mais restent utilisables pour l'export."))return;el.uploadStatus.textContent="Archivage en cours...";try{const d=await api("/dataset/api/archive",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({})});el.uploadStatus.textContent=d.message||"Archivage termine.";await refreshImages();if(st.images.length){const n=pickNextAvailableIndex(0);if(n>=0)await selectImage(n);}else{st.cur=null;st.curIdx=-1;st.items=[];renderTable();setInfo()}}catch(err){el.uploadStatus.textContent=err.message}};
+    document.getElementById("batchAnnotate").onclick=async()=>{const overwrite=document.getElementById("batchOverwrite").checked;const noBbox=st.images.filter(i=>!i.level1).length;const target=overwrite?st.images.length:noBbox;if(!target){el.uploadStatus.textContent="Toutes les images ont deja des bbox.";return}if(!confirm(`Lancer la detection automatique sur ${target} image(s) ?\n\nLes annotations seront enregistrees comme NON validees (a verifier manuellement).\nConfiance: ${el.conf.value} | ImgSize: ${el.imgsz.value}\n\nCela peut prendre plusieurs minutes.`))return;el.uploadStatus.textContent=`Auto-annotation en cours sur ${target} images...`;try{const d=await api("/dataset/api/batch-annotate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({conf:Number(el.conf.value),imgsz:Number(el.imgsz.value),overwrite})});const s=d.summary||{};let msg=`${esc(d.message||"Termine")}`;if(s.skipped_errors)msg+=` | ${s.skipped_errors} erreur(s)`;el.uploadStatus.innerHTML=msg;await refreshImages()}catch(err){el.uploadStatus.textContent=err.message}};
+    document.getElementById("analyze").onclick=()=>analyze().catch(err=>el.annotStatus.textContent=err.message);
+    document.getElementById("add").onclick=()=>addRow();
+    document.getElementById("save").onclick=()=>save().then(d=>el.annotStatus.textContent=d.message||"Annotation enregistree.").catch(err=>el.annotStatus.textContent=err.message);
+    document.getElementById("saveNext").onclick=()=>saveNext().catch(err=>el.annotStatus.textContent=err.message);
+    document.getElementById("export").onclick=()=>exportDataset().catch(err=>el.expStatus.textContent=err.message);
+    document.getElementById("importCsvQueue").onclick=async()=>{const statusEl=document.getElementById("csvStatus");const imageUrlColumn=String(document.getElementById("csvUrlColumn").value||"").trim();statusEl.textContent="Chargement de la file d'attente CSV (lazy) ...";try{const d=await api("/dataset/api/import-csv-queue",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image_url_column:imageUrlColumn||null})});const s=d.summary||{};let h=`<strong>${esc(d.message||"Queue chargee")}</strong><br>`;h+=`Styles.csv: ${esc(s.total_csv_rows||0)} lignes | Queuees: ${esc(s.queued||0)} | Sans URL: ${esc(s.skipped_no_url||0)}`;if((s.skipped_duplicates||0)>0)h+=` | Doublons ignores: ${esc(s.skipped_duplicates||0)}`;if((s.skipped_existing_file||0)>0)h+=` | Deja dans a_traiter: ${esc(s.skipped_existing_file||0)}`;if(s.images_csv_path)h+=`<br>images.csv: ${esc(s.images_csv_indexed||0)}/${esc(s.images_csv_rows||0)} (url=${esc(s.images_csv_url_column||"auto")})`;h+=`<br><em>Les images seront telechargees dans a_traiter lors de leur ouverture, puis pre-annotees via le bot1 (non validees).</em>`;statusEl.innerHTML=h;await refreshImages();if(!st.cur&&st.images.length){const n=pickNextAvailableIndex(0);if(n>=0)await selectImage(n)}}catch(err){statusEl.textContent=err.message}};
+    document.getElementById("importCsv").onclick=async()=>{const statusEl=document.getElementById("csvStatus");const valRatio=Number(document.getElementById("csvValRatio").value||0.2);const dryRun=document.getElementById("csvDryRun").checked;const downloadImages=document.getElementById("csvDownloadUrls").checked;const imageUrlColumn=String(document.getElementById("csvUrlColumn").value||"").trim();const dsName=String(el.dsName.value||"fashion_dataset_v1").trim();statusEl.textContent=dryRun?"Simulation en cours...":(downloadImages?"Import + telechargement en cours (cela peut etre long)...":"Import en cours (peut prendre quelques minutes pour 44K images)...");try{const d=await api("/dataset/api/import-csv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({dataset_name:dsName,val_ratio:valRatio,dry_run:dryRun,download_images:downloadImages,image_url_column:imageUrlColumn||null})});const s=d.stats||{};let h=`<strong>${esc(d.message||"Import termine")}</strong><br>`;h+=`CSV: ${esc(s.total_csv_rows||0)} lignes | Mappees: ${esc(s.mapped||0)} | Copiees/places: ${esc(s.copied||0)}<br>`;h+=`Ignorees (cosmetiquesâ€¦): ${esc(s.skipped_ignored||0)} | Sans image: ${esc(s.skipped_no_image||0)}`;if((s.skipped_duplicates||0)>0)h+=` | Doublons ignores: ${esc(s.skipped_duplicates||0)}`;if(String(s.image_source||"").startsWith("csv_url")){h+=`<br>Source: URLs CSV${s.url_lookup_source?` via ${esc(s.url_lookup_source)}`:''}${s.url_column?` (colonne ${esc(s.url_column)})`:''} | Telechargees: ${esc(s.downloaded||0)} | Echecs: ${esc(s.download_failed||0)}`;if(s.images_csv_path)h+=` | images.csv: ${esc(s.images_csv_indexed||0)}/${esc(s.images_csv_rows||0)}`;if((s.skipped_no_url||0)>0)h+=` | Sans URL: ${esc(s.skipped_no_url||0)}`;}if(s.kinds){h+='<br><strong>Detail par kind:</strong>';for(const[kind,types]of Object.entries(s.kinds)){const total=Object.values(types).reduce((a,t)=>a+(t.total||0),0);h+=` ${esc(kind)}(${total})`}}if(dryRun)h+='<br><em>Mode simulation: aucun fichier copie/telecharge.</em>';statusEl.innerHTML=h}catch(err){statusEl.textContent=err.message}};
+    document.getElementById("train").onclick=()=>train().catch(err=>el.trainStatus.textContent=err.message);
+    setInterval(()=>refreshTrain().catch(()=>{}),5000);
+    setInterval(()=>liveTick().catch(()=>{}),10000);
+    loadConfig().catch(err=>el.annotStatus.textContent=err.message);
+  </script>
+</body>
+</html>

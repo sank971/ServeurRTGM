@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guide — ReadyToGo Fashion AI</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600&display=swap");
+    :root{--bg:#f7f1e6;--ink:#1f2421;--line:#d7c7b4;--acc:#ff7f11;--acc2:#2f9c95;--danger:#d64045;--ok:#198754;--warn:#e6a817}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:"Space Grotesk",sans-serif;color:var(--ink);background:radial-gradient(1200px 500px at -20% -10%,rgba(47,156,149,.2),transparent 70%),radial-gradient(1000px 450px at 120% 0%,rgba(255,127,17,.2),transparent 70%),var(--bg)}
+    .shell{max-width:1040px;margin:0 auto;padding:24px 18px}
+    nav{background:linear-gradient(125deg,var(--acc),var(--acc2));color:#fff;border-radius:14px;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+    nav h1{margin:0;font-family:"Bebas Neue",sans-serif;font-size:1.6rem;font-weight:400;letter-spacing:.04em}
+    nav a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:6px 14px;border:2px solid rgba(255,255,255,.4);border-radius:9px;transition:background .15s}
+    nav a:hover{background:rgba(255,255,255,.2)}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .card{background:#fff9f1;border:1px solid var(--line);border-radius:14px;padding:24px 28px;margin-bottom:20px}
+    h2{font-family:"Bebas Neue",sans-serif;font-size:1.5rem;font-weight:400;letter-spacing:.03em;margin:0 0 14px;color:var(--acc2)}
+    h3{font-family:"Bebas Neue",sans-serif;font-size:1.2rem;font-weight:400;letter-spacing:.03em;margin:22px 0 8px;color:var(--ink)}
+    h3:first-child{margin-top:0}
+    p{line-height:1.7;margin:6px 0 12px}
+    table{border-collapse:collapse;font-size:13px;width:100%;margin:10px 0 16px}
+    th,td{border:1px solid var(--line);padding:7px 11px;text-align:left}
+    th{background:rgba(47,156,149,.1);font-weight:600}
+    ul,ol{margin:6px 0 14px;padding-left:24px;line-height:1.8}
+    li{margin-bottom:4px}
+    code{background:#eee6db;border-radius:4px;padding:1px 6px;font-family:Consolas,monospace;font-size:12px}
+    pre{background:#1f2421;color:#c9f4e1;border-radius:10px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;line-height:1.6;overflow-x:auto;margin:10px 0 16px}
+    .tag{display:inline-block;color:#fff;border-radius:6px;padding:2px 10px;font-size:12px;font-weight:700}
+    .tag.t1{background:var(--acc2)}.tag.t2{background:var(--acc)}.tag.t3{background:var(--danger)}
+    .highlight{background:rgba(47,156,149,.08);border-left:4px solid var(--acc2);padding:12px 16px;border-radius:0 10px 10px 0;margin:12px 0}
+    .warn{background:rgba(230,168,23,.1);border-left:4px solid var(--warn)}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    @media(max-width:700px){.cols{grid-template-columns:1fr}}
+    .step-num{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--acc2);color:#fff;font-family:"Bebas Neue",sans-serif;font-size:1.1rem;margin-right:8px;flex-shrink:0}
+    .step-title{display:flex;align-items:center;margin:22px 0 10px}
+    .toc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .toc a{display:block;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;transition:border-color .15s,box-shadow .15s}
+    .toc a:hover{border-color:var(--acc2);box-shadow:0 2px 8px rgba(47,156,149,.15)}
+    .toc a small{display:block;font-weight:400;font-size:12px;color:#6b7c6d;margin-top:2px}
+    .bar-ok{background:var(--ok);height:8px;border-radius:4px;display:inline-block;min-width:2px}
+    .bar-wrap{display:flex;gap:1px;align-items:center;width:100%}
+    .badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;color:#fff}
+    .badge.ok{background:var(--ok)}.badge.low{background:var(--warn)}.badge.miss{background:var(--danger)}
+    .stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:12px 0}
+    .stat-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+    .stat-box .num{font-family:"Bebas Neue",sans-serif;font-size:2rem;color:var(--acc2);line-height:1}
+    .stat-box .lbl{font-size:11px;color:#6b7c6d;text-transform:uppercase;letter-spacing:.04em;margin-top:4px}
+    .tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:14px}
+    .tab{padding:8px 16px;cursor:pointer;font-weight:600;font-size:13px;border:1px solid transparent;border-bottom:none;border-radius:8px 8px 0 0;background:transparent;color:#6b7c6d;transition:all .15s}
+    .tab.active{background:#fff9f1;color:var(--acc2);border-color:var(--line);margin-bottom:-2px;border-bottom:2px solid #fff9f1}
+    .tab-content{display:none}.tab-content.active{display:block}
+    .loading{color:#8a9a8b;font-style:italic;padding:20px 0}
+    footer{text-align:center;padding:24px 0 8px;font-size:13px;color:#8a9a8b}
+  </style>
+</head>
+<body>
+  <div class="shell">
+
+    <nav>
+      <h1>ReadyToGo Fashion AI — Guide</h1>
+      <div class="nav-links">
+        <a href="/">Accueil</a>
+        <a href="/dataset/">Dataset Builder</a>
+        <a href="/dataset/guide" style="background:rgba(255,255,255,.2)">Guide</a>
+      </div>
+    </nav>
+
+    <!-- SOMMAIRE -->
+    <div class="card">
+      <h2>Sommaire</h2>
+      <div class="toc">
+        <a href="#architecture">Architecture<small>Les 3 niveaux de modeles et comment ils s'imbriquent</small></a>
+        <a href="#workflow">Workflow complet<small>De A a Z, de l'import a l'utilisation</small></a>
+        <a href="#collab">Contribution collaborative<small>Organisation multi-personnes / multi-appareils sans doublons</small></a>
+        <a href="#annotate">Annotation<small>Comment annoter les images correctement</small></a>
+        <a href="#export">Export<small>Generer les datasets YOLO</small></a>
+        <a href="#train">Entrainement<small>Lancer et suivre un training</small></a>
+        <a href="#csv-import">Import CSV<small>Utiliser le fashion-dataset pre-labellise</small></a>
+        <a href="#stats">Stats du dataset<small>Articles par type, manquants, couverture</small></a>
+        <a href="#taxonomy">Taxonomie<small>Tous les kinds, types et attributs</small></a>
+        <a href="#api">API Endpoints<small>Utiliser l'API en production</small></a>
+        <a href="#numbers">Recommandations<small>Nombre d'images optimales</small></a>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- ARCHITECTURE -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="architecture">
+      <h2>Architecture : les 3 niveaux de modeles</h2>
+      <p>Le systeme utilise <strong>3 types de modeles YOLO</strong> qui s'executent en cascade. Chacun repond a une question differente :</p>
+
+      <pre>
+  Photo d'une personne habillée
+    │
+    ▼
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  ┃  NIVEAU 1 — DETECT  (1 seul modele global)              ┃
+  ┃  Question : "Ou sont les vetements ?"                    ┃
+  ┃  → Dessine des rectangles (bbox) sur la photo            ┃
+  ┃  Modele : yolo11n.pt / yolo11x.pt (detection d'objets)  ┃
+  ┗━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+                 │  Decoupe chaque rectangle = "crop"
+                 ▼
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  ┃  NIVEAU 2 — CLASSIFY  (1 modele PAR categorie)          ┃
+  ┃  Question : "Quel type de vetement ?"                    ┃
+  ┃  → Identifie parmi les types de la categorie             ┃
+  ┃                                                          ┃
+  ┃  haut → t-shirt / chemise / pull / veste / ...           ┃
+  ┃  bas  → jean / pantalon / short / jupe / ...             ┃
+  ┃  chaussure → sneaker / escarpin / botte / ...            ┃
+  ┃  accessoire → montre / sac / lunettes / ...              ┃
+  ┃  robe → robe_courte / combinaison / ...                  ┃
+  ┃                                                          ┃
+  ┃  Modeles : yolo11n-cls.pt ... yolo11x-cls.pt             ┃
+  ┗━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+                 │
+                 ▼
+  ┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+  ┃  NIVEAU 3 — ATTRIBUTE  (1 modele PAR type)              ┃
+  ┃  Question : "Quelles caracteristiques ?"                 ┃
+  ┃  → Identifie les attributs du type                       ┃
+  ┃                                                          ┃
+  ┃  t-shirt → manche_courte / manche_longue / sans_manche  ┃
+  ┃  jean → slim / droit / large / bootcut / ...             ┃
+  ┃  sneaker → basse / montante                              ┃
+  ┃                                                          ┃
+  ┃  Modeles : yolo11n-cls.pt ... yolo11x-cls.pt             ┃
+  ┗━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+                 │
+                 ▼
+  Resultat : position + type + attributs + couleurs</pre>
+
+      <h3>Combien de modeles au total ?</h3>
+      <table>
+        <thead><tr><th>Niveau</th><th>Nombre de modeles</th><th>Type YOLO</th><th>Exemples</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t1">1</span> Detect</td><td><strong>1</strong> (global)</td><td>Detection d'objets</td><td>yolo11n.pt → yolo11x.pt</td></tr>
+          <tr><td><span class="tag t2">2</span> Classify</td><td><strong>5</strong> (1 par kind)</td><td>Classification</td><td>haut-cls, bas-cls, chaussure-cls...</td></tr>
+          <tr><td><span class="tag t3">3</span> Attribute</td><td><strong>~70</strong> (1 par type)</td><td>Classification</td><td>t-shirt-attr, jean-attr, sneaker-attr...</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        <strong>En pratique :</strong> vous n'avez pas besoin d'entrainer les 76 modeles. Commencez par le detect (niveau 1), puis les classifieurs (niveau 2) des categories les plus frequentes, puis les attributs (niveau 3) des types les plus importants pour votre usage.
+      </div>
+
+      <h3>Quelles donnees pour chaque niveau ?</h3>
+      <table>
+        <thead><tr><th>Niveau</th><th>Donnees necessaires</th><th>Format du dataset</th><th>Source possible</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="tag t1">1</span></td>
+            <td>Photos avec rectangles dessines autour des vetements</td>
+            <td>YOLO detect : <code>images/</code> + <code>labels/</code> (.txt avec coords)</td>
+            <td>Annotation manuelle via Dataset Builder + bouton "Auto-annoter"</td>
+          </tr>
+          <tr>
+            <td><span class="tag t2">2</span></td>
+            <td>Images individuelles d'un seul vetement, triees par type</td>
+            <td>ImageFolder : <code>train/{type}/img.jpg</code></td>
+            <td>Export "stack" depuis annotations OU import CSV fashion-dataset</td>
+          </tr>
+          <tr>
+            <td><span class="tag t3">3</span></td>
+            <td>Images individuelles d'un seul vetement, triees par attribut</td>
+            <td>ImageFolder : <code>train/{attribut}/img.jpg</code></td>
+            <td>Export "attribute" depuis annotations (necessite attribut rempli)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- WORKFLOW -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="workflow">
+      <h2>Workflow complet de A a Z</h2>
+
+      <div class="step-title"><span class="step-num">1</span><strong>Importer les images</strong></div>
+      <p>Placer des photos dans <code>a_traiter/</code> ou utiliser le bouton "Importer". Les sous-dossiers sont geres recursivement.</p>
+
+      <div class="step-title"><span class="step-num">2</span><strong>Auto-annoter les bbox (niveau 1)</strong></div>
+      <p>Cliquer <strong>"Auto-annoter bbox manquantes"</strong> pour lancer YOLO sur toutes les images sans bbox. Les detections sont enregistrees automatiquement (non validees, a verifier).</p>
+
+      <div class="step-title"><span class="step-num">3</span><strong>Verifier et corriger</strong></div>
+      <p>Parcourir chaque image, verifier les rectangles, corriger si besoin (ajouter/supprimer des bbox, ajuster les coordonnees). Utiliser les filtres <strong>"Sans bbox"</strong> pour trouver les manquants.</p>
+
+      <div class="step-title"><span class="step-num">4</span><strong>Remplir les Types (niveau 2)</strong></div>
+      <p>Utiliser le filtre <strong>"Type manquant"</strong> pour voir les images ou la colonne Type n'est pas remplie. Remplir avec le menu <strong>Select</strong> (les options s'adaptent a la categorie / kind).</p>
+
+      <div class="step-title"><span class="step-num">5</span><strong>Remplir les Attributs (niveau 3)</strong></div>
+      <p>Utiliser le filtre <strong>"Attribut manquant"</strong>. Remplir la colonne Attribut (manche_courte, slim, etc.).</p>
+
+      <div class="step-title"><span class="step-num">6</span><strong>Valider les annotations</strong></div>
+      <p>Cocher <strong>"Annotation validee"</strong> → Enregistrer. Seules les validees sont exportees.</p>
+
+      <div class="step-title"><span class="step-num">7</span><strong>Exporter le dataset</strong></div>
+      <p>Mode <strong>"all"</strong> exporte les 3 niveaux d'un coup : detect + classify + attribute.</p>
+
+      <div class="step-title"><span class="step-num">8</span><strong>Entrainer les modeles</strong></div>
+      <ol>
+        <li><strong>detect</strong> → entraine le modele global de detection</li>
+        <li><strong>classify → haut</strong> → entraine le classifieur "haut" (t-shirt vs chemise vs pull...)</li>
+        <li><strong>classify → bas</strong> → idem pour "bas"</li>
+        <li>Repeter pour chaque categorie</li>
+        <li><strong>attribute → haut → t-shirt</strong> → entraine l'attributeur pour les t-shirts</li>
+        <li>Repeter pour chaque type prioritaire</li>
+      </ol>
+
+      <div class="step-title"><span class="step-num">9</span><strong>Utiliser en production</strong></div>
+      <p>Envoyer une photo (ou plusieurs) a <code>POST /analyze/</code> (<code>image</code> ou <code>images[]</code>). Le systeme applique les 3 niveaux en cascade et retourne la liste complete des articles detectes. Pour tester rapidement: <code>GET /analyze/test</code>.</p>
+
+      <div class="highlight">
+        <strong>Raccourci niveau 2 :</strong> si vous avez le fashion-dataset (styles.csv + 44K images), utilisez <strong>"Import CSV"</strong> pour generer directement le dataset de classification sans passer par les etapes 2-7. Vous pourrez ensuite entrainer immediatement les classifieurs.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- ANNOTATION -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="collab">
+      <h2>Contribution collaborative (multi-personnes / multi-appareils)</h2>
+      <p>Plusieurs personnes peuvent contribuer en meme temps depuis plusieurs appareils. Le Dataset Builder reserve maintenant automatiquement l'image ouverte (verrou temporaire) pour limiter les collisions.</p>
+
+      <div class="highlight">
+        <strong>Nouveau (anti-collision) :</strong> quand une image est ouverte, elle est <strong>reservee</strong> par le navigateur courant. Les autres postes la voient comme <strong>"en cours ailleurs"</strong> et passent automatiquement a une autre image disponible. La liste se rafraichit en quasi temps reel (polling).
+      </div>
+
+      <h3>Bonnes pratiques (toujours recommandees)</h3>
+      <ol>
+        <li><strong>Decouper en lots</strong> avec des sous-dossiers dans <code>a_traiter/</code> (ex: <code>lot_001</code>, <code>lot_002</code>).</li>
+        <li><strong>1 lot = 1 personne</strong> autant que possible pour accelerer le flux et reduire les conflits.</li>
+        <li>Utiliser le champ <strong>"Sous-dossier"</strong> lors de l'import pour ranger directement les images.</li>
+        <li>Nommer <strong>une seule personne</strong> pour lancer <strong>"Auto-annoter bbox manquantes"</strong> sur un lot (ou sur tout le backlog).</li>
+        <li>Cliquer <strong>"Actualiser images"</strong> au debut de la session et apres une pause (ou laisser le rafraichissement automatique faire).</li>
+        <li>Cocher <strong>"Annotation validee"</strong> uniquement quand l'image est terminee.</li>
+        <li>Utiliser <strong>"Archiver validees"</strong> regulierement pour retirer les images finies de la file active.</li>
+      </ol>
+
+      <h3>Workflow simple pour permettre a n'importe qui de participer</h3>
+      <table>
+        <thead><tr><th>Role</th><th>Action</th><th>Conseil</th></tr></thead>
+        <tbody>
+          <tr><td>Import</td><td>Ajoute les images</td><td>Classer directement par lot via <code>Sous-dossier</code></td></tr>
+          <tr><td>Annotateur</td><td>Corrige bbox + remplit Type/Attribut</td><td>Travaille uniquement sur son lot</td></tr>
+          <tr><td>Validation</td><td>Relit rapidement puis coche "Annotation validee"</td><td>Peut etre la meme personne sur petits lots</td></tr>
+          <tr><td>Export/Train</td><td>Exporte et lance les entrainements</td><td>Eviter les gros exports en meme temps que l'auto-annotation</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Exemple concret (3 personnes, 3 appareils)</h3>
+      <ol>
+        <li>Creer <code>a_traiter/lot_001</code>, <code>a_traiter/lot_002</code>, <code>a_traiter/lot_003</code>.</li>
+        <li>Chaque personne travaille uniquement sur son lot depuis le Dataset Builder.</li>
+        <li>Ajouter les initiales dans <strong>Note annotation</strong> (ex: <code>AB - type+attr verifies</code>) pour tracer les corrections.</li>
+        <li>Quand un lot est fini : valider, puis archiver.</li>
+      </ol>
+
+      <h3>Si un doublon arrive quand meme (cas rare)</h3>
+      <ul>
+        <li>Reouvrir l'image et verifier l'etat final enregistre.</li>
+        <li>Conserver la version la plus complete/correcte.</li>
+        <li>Mettre une note courte pour eviter une nouvelle reprise inutile.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Resume :</strong> le verrouillage automatique par image reduit fortement les collisions. Gardez quand meme une organisation par <strong>lots/sous-dossiers</strong> pour de meilleures performances d'equipe.
+      </div>
+    </div>
+
+    <div class="card" id="annotate">
+      <h2>Annotation des images</h2>
+      <p>L'annotation est l'etape cle : c'est en montrant des exemples corrects a l'IA qu'elle apprend.</p>
+
+      <div class="step-title"><span class="step-num">1</span><strong>Importer des photos</strong></div>
+      <p>Placer des images dans le dossier <code>a_traiter/</code> ou utiliser le bouton <strong>Importer</strong> dans le Dataset Builder.</p>
+
+      <div class="step-title"><span class="step-num">2</span><strong>Analyser automatiquement</strong></div>
+      <p>Cliquer sur une image puis <strong>Analyser</strong>, ou utiliser <strong>"Auto-annoter bbox manquantes"</strong> pour traiter toutes les images d'un coup.</p>
+
+      <div class="step-title"><span class="step-num">3</span><strong>Verifier et completer le tableau</strong></div>
+      <table>
+        <thead><tr><th>Colonne</th><th>Role</th><th>Exemples</th><th>Niveau</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Classe</strong></td><td>ID numerique du modele de detection</td><td>0, 1, 2...</td><td><span class="tag t1">1</span></td></tr>
+          <tr><td><strong>Nom</strong></td><td>Categorie globale (kind)</td><td>haut, bas, robe, chaussure, accessoire</td><td><span class="tag t1">1</span> <span class="tag t2">2</span></td></tr>
+          <tr><td><strong>Type</strong></td><td>Sous-categorie precise</td><td>t-shirt, jean, sneaker, robe_courte...</td><td><span class="tag t2">2</span></td></tr>
+          <tr><td><strong>Attribut</strong></td><td>Caracteristique du type</td><td>manche_courte, slim, montante, col_v...</td><td><span class="tag t3">3</span></td></tr>
+          <tr><td><strong>x1 y1 x2 y2</strong></td><td>Coordonnees du rectangle (pixels)</td><td>120, 45, 380, 520</td><td><span class="tag t1">1</span></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Les 3 niveaux de badges</h3>
+      <p>Chaque image dans la liste affiche des badges de completude :</p>
+      <table>
+        <thead><tr><th>Badge</th><th>Signification</th><th>Comment remplir</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge ok">L1 ✓</span></td><td>Au moins 1 bbox presente</td><td>"Analyser" ou "Auto-annoter"</td></tr>
+          <tr><td><span class="badge miss">L1 ✗</span></td><td>Aucune bbox</td><td>Cliquer "Analyser"</td></tr>
+          <tr><td><span class="badge ok">L2 ✓</span></td><td>Toutes les bbox ont un Type</td><td>Remplir la colonne Type</td></tr>
+          <tr><td><span class="badge miss">L2 ✗</span></td><td>Au moins 1 bbox sans Type</td><td>Filtre "Type manquant"</td></tr>
+          <tr><td><span class="badge ok">L3 ✓</span></td><td>Toutes les bbox ont un Attribut</td><td>Remplir la colonne Attribut</td></tr>
+          <tr><td><span class="badge miss">L3 ✗</span></td><td>Au moins 1 bbox sans Attribut</td><td>Filtre "Attribut manquant"</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Filtres rapides</h3>
+      <table>
+        <thead><tr><th>Filtre</th><th>Affiche</th><th>Usage</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Toutes</strong></td><td>Toutes les images</td><td>Vue d'ensemble</td></tr>
+          <tr><td><strong>Sans bbox</strong></td><td>Images sans aucune detection</td><td>Niveau 1 a completer</td></tr>
+          <tr><td><strong>Type manquant</strong></td><td>Bbox sans Type</td><td>Niveau 2 a completer</td></tr>
+          <tr><td><strong>Attribut manquant</strong></td><td>Bbox sans Attribut</td><td>Niveau 3 a completer</td></tr>
+          <tr><td><strong>Completes</strong></td><td>3 niveaux remplis</td><td>Verifier les annotations finies</td></tr>
+          <tr><td><strong>Validees</strong></td><td>Marquees "Annotation validee"</td><td>Voir ce qui sera exporte</td></tr>
+        </tbody>
+      </table>
+
+      <div class="step-title"><span class="step-num">4</span><strong>Valider et enregistrer</strong></div>
+      <p>Cocher <strong>Annotation validee</strong> puis cliquer <strong>Enregistrer</strong>. Seules les annotations validees sont exportees.</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- EXPORT -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="export">
+      <h2>Export des datasets</h2>
+      <table>
+        <thead><tr><th>Mode</th><th>Ce qu'il genere</th><th>Structure sur disque</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>detect</strong></td>
+            <td>Images + labels YOLO (rectangles)</td>
+            <td><code>datasets/{nom}/train/images/</code> + <code>labels/</code></td>
+          </tr>
+          <tr>
+            <td><strong>stack</strong></td>
+            <td>Crops tries par type dans chaque categorie</td>
+            <td><code>datasets/{nom}/classify/{kind}/train/{type}/</code></td>
+          </tr>
+          <tr>
+            <td><strong>attribute</strong></td>
+            <td>Crops tries par attribut dans chaque type</td>
+            <td><code>datasets/{nom}/attribute/{kind}/{type}/train/{attr}/</code></td>
+          </tr>
+          <tr>
+            <td><strong>all</strong></td>
+            <td>Les 3 d'un coup</td>
+            <td>Combine les 3 structures ci-dessus</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="highlight">
+        <strong>Important :</strong> chaque export <strong>reconstruit entierement</strong> le dataset (supprime puis recree). Le <strong>Train ratio</strong> (defaut 0.8) controle la repartition : 80% train, 20% val.
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- ENTRAINEMENT -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="train">
+      <h2>Entrainement</h2>
+      <table>
+        <thead><tr><th>Tache</th><th>Selection</th><th>Dataset cible</th><th>Resultat</th></tr></thead>
+        <tbody>
+          <tr><td><strong>detect</strong></td><td>Modele (ex: yolo11n.pt)</td><td><code>datasets/{nom}/data.yaml</code></td><td>Modele de detection</td></tr>
+          <tr><td><strong>classify</strong></td><td>Modele cls + Categorie</td><td><code>datasets/{nom}/classify/{kind}/</code></td><td>Classifieur de types</td></tr>
+          <tr><td><strong>attribute</strong></td><td>Modele cls + Categorie + Type</td><td><code>datasets/{nom}/attribute/{kind}/{type}/</code></td><td>Classifieur d'attributs</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Impact des parametres sur le temps</h3>
+      <table>
+        <thead><tr><th>Parametre</th><th>Impact</th><th>Recommandation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Epochs</strong></td><td>×2 epochs = ×2 temps</td><td>30-50 pour commencer, 100+ pour production</td></tr>
+          <tr><td><strong>Img Size</strong></td><td>640→1024 ≈ +60%</td><td>640 par defaut, 320 pour tester vite</td></tr>
+          <tr><td><strong>Modele</strong></td><td>n→x ≈ ×4 plus lent</td><td>n ou s pour tester, x pour production</td></tr>
+          <tr><td><strong>Batch</strong></td><td>↑ batch = ↓ temps/epoch</td><td>16 par defaut, reduire si "out of memory"</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- IMPORT CSV -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="csv-import">
+      <h2>Import CSV (fashion-dataset)</h2>
+      <p>Si vous avez le <strong>fashion-dataset</strong> (styles.csv + ~44K images de Myntra), vous avez maintenant <strong>2 usages</strong> : (1) generer directement un dataset de classification, ou (2) charger une <strong>file d'attente lazy</strong> dans <code>a_traiter</code> (telechargement au moment de l'ouverture + pre-annotation bot1).</p>
+
+      <table>
+        <thead><tr><th></th><th>Import CSV</th><th>Export classique</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Source</strong></td><td>styles.csv + images/ <em>ou</em> styles.csv + images.csv (URLs)</td><td>Annotations du Dataset Builder</td></tr>
+          <tr><td><strong>Niveau 1 (detect)</strong></td><td><span class="badge miss">NON</span> pas de bbox</td><td><span class="badge ok">OUI</span></td></tr>
+          <tr><td><strong>Niveau 2 (classify)</strong></td><td><span class="badge ok">OUI</span> ~38K images</td><td><span class="badge ok">OUI</span></td></tr>
+          <tr><td><strong>Niveau 3 (attribute)</strong></td><td><span class="badge miss">NON</span> pas d'attributs</td><td><span class="badge ok">OUI</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight warn">
+        L'import CSV et l'export classique ecrivent au <strong>meme endroit</strong>. Un export "stack" apres un import CSV <strong>ecrasera</strong> les donnees. L'import CSV est ideal pour demarrer rapidement le niveau 2 avec un gros volume.
+      </div>
+
+      <h3>Nouveaux modes CSV utiles</h3>
+      <ul>
+        <li><strong>Import CSV (URLs)</strong> : permet d'importer sans envoyer le gros dossier <code>images/</code> si les URLs sont disponibles dans <code>styles.csv</code> ou <code>images.csv</code>.</li>
+        <li><strong>Queue a_traiter (lazy)</strong> : charge les entrees CSV dans la liste du Dataset Builder, puis telecharge chaque image <strong>au moment de son ouverture</strong> dans <code>a_traiter</code>.</li>
+        <li><strong>Precharger N suivantes</strong> : telecharge en avance les prochaines images de la queue lazy quand le reseau est lent.</li>
+      </ul>
+
+      <div class="highlight">
+        <strong>Matching URLs avec Myntra :</strong> si <code>styles.csv</code> ne contient pas l'URL image, le systeme peut utiliser <code>images.csv</code> et faire le lien via <code>styles.id</code> ↔ <code>images.csv.filename</code> (ex: <code>15970</code> ↔ <code>15970.jpg</code>).
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- STATS DU DATASET -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="stats">
+      <h2>Stats du dataset en temps reel</h2>
+      <p>Ces statistiques sont calculees dynamiquement depuis vos annotations et vos datasets exportes.</p>
+
+      <div id="statsLoading" class="loading">Chargement des statistiques...</div>
+      <div id="statsContent" style="display:none">
+
+        <!-- Résumé global -->
+        <h3>Resume global des annotations</h3>
+        <div class="stat-grid" id="globalStats"></div>
+
+        <!-- Par kind/type -->
+        <h3>Articles annotes par type</h3>
+        <p>Nombre de bbox annotees par kind et par type :</p>
+        <div id="annotationsByType"></div>
+
+        <!-- Datasets exportes -->
+        <h3>Datasets exportes (images dans les dossiers)</h3>
+        <div class="tabs" id="dsTabs"></div>
+        <div id="dsTabContent"></div>
+
+        <!-- Couverture taxonomie -->
+        <h3>Couverture de la taxonomie</h3>
+        <p>Types de la taxonomie qui n'ont <strong>aucune</strong> image :</p>
+        <div id="missingTypes"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- TAXONOMIE -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="taxonomy">
+      <h2>Taxonomie des vetements</h2>
+      <p><strong>Categorie (kind)</strong> → <strong>Type</strong> → <strong>Attribut</strong></p>
+      <div id="taxonomyContent"><p class="loading">Chargement de la taxonomie...</p></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <!-- API -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="api">
+      <h2>API Endpoints</h2>
+      <table>
+        <thead><tr><th>Methode</th><th>URL</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td><code>POST</code></td><td><code>/analyze/</code></td><td>Analyser 1 ou N images (<code>image</code> / <code>images[]</code>) -> predictions (bbox, couleurs, type, attributs...)</td></tr>
+          <tr><td><code>GET</code></td><td><code>/analyze/test</code></td><td>Page de test upload pour essayer <code>/analyze/</code> avec une ou plusieurs images</td></tr>
+          <tr><td><code>POST</code></td><td><code>/remove-bg/</code></td><td>Supprimer le fond + analyse optionnelle</td></tr>
+          <tr><td><code>POST</code></td><td><code>/feedback/</code></td><td>Envoyer une correction de prediction</td></tr>
+          <tr><td><code>GET</code></td><td><code>/dataset/</code></td><td>Interface Dataset Builder</td></tr>
+          <tr><td><code>GET</code></td><td><code>/dataset/api/config</code></td><td>Config, taxonomie, etat (+ liste images, support <code>client_id</code>)</td></tr>
+          <tr><td><code>GET</code></td><td><code>/dataset/api/images</code></td><td>Liste des images a traiter (statuts de reservation / download lazy)</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/claim-image</code></td><td>Reserve une image pour eviter les collisions multi-postes (usage interne UI)</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/export</code></td><td>Exporter les datasets</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/train</code></td><td>Lancer un entrainement</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/batch-annotate</code></td><td>Auto-annotation batch</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/import-csv</code></td><td>Import fashion-dataset CSV (local ou URLs)</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/import-csv-queue</code></td><td>Charge une queue CSV lazy dans <code>a_traiter</code> (telechargement a l'ouverture)</td></tr>
+          <tr><td><code>POST</code></td><td><code>/dataset/api/prefetch-next</code></td><td>Precharge les N prochaines images de la queue lazy</td></tr>
+          <tr><td><code>GET</code></td><td><code>/dataset/api/dataset-stats</code></td><td>Stats detaillees du dataset</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Exemple - POST /analyze/ (1 image)</h3>
+      <pre>
+  curl -X POST http://localhost:5000/analyze/ \
+    -F "image=@photo.jpg" \
+    -F "conf=0.4" \
+    -F "imgsz=640"
+
+  // Reponse (resume) :
+  {
+    "request_id": "abc123...",
+    "niveaux_disponibles": [1, 2, 3],
+    "vetements": [
+      {
+        "prediction_id": "abc123..._1",
+        "categorie": "haut",
+        "type": "t-shirt",
+        "type_initial": "haut",
+        "confiance": 0.92,
+        "bbox": [120, 45, 380, 520],
+        "couleurs": {
+          "principale": "blanc",
+          "secondaire": "gris"
+        },
+        "attributs_heuristiques": ["manche_courte"]
+      }
+    ]
+  }</pre>
+
+      <h3>Exemple - POST /analyze/ (plusieurs images)</h3>
+      <pre>
+  curl -X POST http://localhost:5000/analyze/ \
+    -F "images=@look1.jpg" \
+    -F "images=@look2.jpg" \
+    -F "conf=0.4"
+
+  // Reponse batch (resume) :
+  {
+    "mode": "batch",
+    "requested_count": 2,
+    "success_count": 2,
+    "error_count": 0,
+    "results": [
+      {"index": 1, "filename": "look1.jpg", "ok": true, "result": {...}},
+      {"index": 2, "filename": "look2.jpg", "ok": true, "result": {...}}
+    ]
+  }</pre>
+
+      <div class="highlight">
+        <strong>Astuce :</strong> pour tester sans curl, ouvrez <code>/analyze/test</code> et importez une ou plusieurs images. La page affiche un resume (couleurs / attributs / types) et le JSON brut.
+      </div>
+    </div>
+    <!-- NOMBRE D'IMAGES -->
+    <!-- ═══════════════════════════════════════════════════════════ -->
+    <div class="card" id="numbers">
+      <h2>Nombre d'images recommande</h2>
+      <table>
+        <thead><tr><th>Niveau</th><th>Minimum</th><th>Bon</th><th>Optimal</th><th>Comment compter</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag t1">1</span> Detect</td><td>50</td><td>200</td><td>500+</td><td>Photos completes annotees avec bbox</td></tr>
+          <tr><td><span class="tag t2">2</span> Classify</td><td>30/type</td><td>80/type</td><td>200+/type</td><td>Crops par type dans chaque categorie</td></tr>
+          <tr><td><span class="tag t3">3</span> Attribute</td><td>20/attr</td><td>50/attr</td><td>150+/attr</td><td>Crops par attribut dans chaque type</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight warn">
+        <strong>Equilibre > Quantite :</strong> 200 t-shirts + 5 polos = modele biaise. Visez un nombre similaire par classe.
+      </div>
+
+      <h3>Estimation par categorie (bon dataset)</h3>
+      <div id="estimateContent"><p class="loading">Chargement...</p></div>
+    </div>
+
+    <footer>ReadyToGo Fashion AI — Guide d'utilisation</footer>
+  </div>
+
+  <script>
+    const esc=(v)=>String(v??"").replace(/[<>&"]/g,c=>({"<":"&lt;",">":"&gt;","&":"&amp;",'"':"&quot;"}[c]));
+
+    // ── Fetch both config (taxonomy) and dataset stats ──
+    Promise.all([
+      fetch("/dataset/api/config").then(r=>r.json()),
+      fetch("/dataset/api/dataset-stats").then(r=>r.json()),
+    ]).then(([configData, statsData])=>{
+      const tx = configData.config?.clothing_taxonomy || {};
+      renderTaxonomy(tx);
+      renderEstimate(tx);
+      renderStats(statsData, tx);
+    }).catch(err=>{
+      document.getElementById("statsLoading").innerHTML=`<p style='color:var(--danger)'>Erreur chargement: ${esc(err.message)}</p>`;
+      document.getElementById("taxonomyContent").innerHTML=`<p style='color:var(--danger)'>Erreur chargement taxonomie.</p>`;
+    });
+
+    // ── Taxonomy rendering ──
+    function renderTaxonomy(tx){
+      let h="";
+      for(const[kind,cat]of Object.entries(tx)){
+        const types=(cat.types||[]);
+        h+=`<h3>${esc(cat.label||kind)} <small style="font-family:'Space Grotesk';font-size:12px;color:#8a9a8b;font-weight:400">(${esc(kind)}) — ${types.length} types</small></h3>`;
+        h+="<table><thead><tr><th>Type</th><th>Attributs</th></tr></thead><tbody>";
+        for(const t of types){
+          const attrs=(t.attributes||[]).map(a=>`<code>${esc(a)}</code>`).join(", ")||"<em>aucun</em>";
+          h+=`<tr><td><strong>${esc(t.label)}</strong> <small style="color:#8a9a8b">(${esc(t.id)})</small></td><td>${attrs}</td></tr>`;
+        }
+        h+="</tbody></table>";
+      }
+      document.getElementById("taxonomyContent").innerHTML=h;
+    }
+
+    // ── Estimate rendering ──
+    function renderEstimate(tx){
+      const PT=80,PA=50;
+      let rows=[],tT=0,tA=0;
+      for(const[kind,cat]of Object.entries(tx)){
+        const types=(cat.types||[]);let nA=0;for(const t of types)nA+=(t.attributes||[]).length;
+        tT+=types.length;tA+=nA;
+        rows.push({label:cat.label||kind,nT:types.length,nA,cC:types.length*PT,cA:nA*PA});
+      }
+      let h=`<table><thead><tr><th>Categorie</th><th>Types</th><th>Attributs</th><th>Classify (~${PT}/type)</th><th>Attribute (~${PA}/attr)</th></tr></thead><tbody>`;
+      for(const r of rows)h+=`<tr><td><strong>${esc(r.label)}</strong></td><td>${r.nT}</td><td>${r.nA}</td><td>~${r.cC}</td><td>~${r.cA}</td></tr>`;
+      h+=`<tr style="font-weight:700;background:rgba(47,156,149,.08)"><td>TOTAL</td><td>${tT}</td><td>${tA}</td><td>~${rows.reduce((s,r)=>s+r.cC,0)}</td><td>~${rows.reduce((s,r)=>s+r.cA,0)}</td></tr></tbody></table>`;
+      document.getElementById("estimateContent").innerHTML=h;
+    }
+
+    // ── Stats rendering ──
+    function renderStats(data, tx){
+      document.getElementById("statsLoading").style.display="none";
+      document.getElementById("statsContent").style.display="block";
+
+      const annot = data.annotations || {};
+      const exported = data.exported_datasets || {};
+
+      // Global summary boxes
+      const gEl = document.getElementById("globalStats");
+      gEl.innerHTML = `
+        <div class="stat-box"><div class="num">${annot.total_images||0}</div><div class="lbl">Images annotees</div></div>
+        <div class="stat-box"><div class="num">${annot.approved_images||0}</div><div class="lbl">Validees</div></div>
+        <div class="stat-box"><div class="num">${annot.total_bboxes||0}</div><div class="lbl">Bbox totales</div></div>
+        <div class="stat-box"><div class="num">${Object.keys(annot.by_kind||{}).length}</div><div class="lbl">Kinds annotes</div></div>
+        <div class="stat-box"><div class="num">${Object.keys(exported).length}</div><div class="lbl">Datasets exportes</div></div>
+      `;
+
+      // Annotations by kind → type
+      const aEl = document.getElementById("annotationsByType");
+      const byKind = annot.by_kind || {};
+      if(!Object.keys(byKind).length){
+        aEl.innerHTML="<p style='color:#8a9a8b'>Aucune annotation trouvee. Commencez par annoter des images.</p>";
+      } else {
+        let h="";
+        for(const[kind,kd]of Object.entries(byKind).sort((a,b)=>b[1].total-a[1].total)){
+          h+=`<h3 style="margin-top:14px">${esc(kind)} <small style="font-weight:400;color:#8a9a8b">(${kd.total} bbox)</small></h3>`;
+          const types = Object.entries(kd.types||{}).sort((a,b)=>b[1].total-a[1].total);
+          if(!types.length){
+            h+=`<p style="color:#8a9a8b">Bbox sans type renseigne: ${kd.total}</p>`;
+            continue;
+          }
+          const maxT = Math.max(...types.map(([,v])=>v.total),1);
+          h+="<table><thead><tr><th>Type</th><th>Bbox</th><th>Repartition</th><th>Niveau</th></tr></thead><tbody>";
+          for(const[tid,td]of types){
+            const pct = Math.round(td.total/maxT*100);
+            const attrs = Object.keys(td.attributes||{}).length;
+            const badge = td.total>=80?'<span class="badge ok">bon</span>':td.total>=30?'<span class="badge low">viable</span>':'<span class="badge miss">faible</span>';
+            h+=`<tr><td><strong>${esc(tid)}</strong></td><td>${td.total}</td>`;
+            h+=`<td><div class="bar-wrap"><span class="bar-ok" style="width:${pct}%"></span></div></td>`;
+            h+=`<td>${badge}${attrs?' · '+attrs+' attr':' · <span style="color:var(--danger)">0 attr</span>'}</td></tr>`;
+          }
+          h+="</tbody></table>";
+        }
+        aEl.innerHTML=h;
+      }
+
+      // Exported datasets tabs
+      const dsNames = Object.keys(exported);
+      const tabsEl = document.getElementById("dsTabs");
+      const contentEl = document.getElementById("dsTabContent");
+      if(!dsNames.length){
+        tabsEl.innerHTML="";
+        contentEl.innerHTML="<p style='color:#8a9a8b'>Aucun dataset exporte. Cliquez 'Exporter' ou 'Import CSV' dans le Dataset Builder.</p>";
+      } else {
+        tabsEl.innerHTML = dsNames.map((n,i)=>`<div class="tab${i===0?' active':''}" data-ds="${esc(n)}">${esc(n)}</div>`).join("");
+        renderDsTab(dsNames[0], exported[dsNames[0]], tx);
+        tabsEl.onclick=(e)=>{
+          const tab=e.target.closest(".tab");if(!tab)return;
+          tabsEl.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+          tab.classList.add("active");
+          renderDsTab(tab.dataset.ds, exported[tab.dataset.ds], tx);
+        };
+      }
+
+      // Missing types from taxonomy
+      renderMissing(byKind, exported, tx);
+    }
+
+    function renderDsTab(dsName, dsInfo, tx){
+      const el = document.getElementById("dsTabContent");
+      const classify = dsInfo.classify || {};
+      const attribute = dsInfo.attribute || {};
+      let h="";
+
+      // Classify stats
+      const kindNames = Object.keys(classify);
+      if(kindNames.length){
+        h+=`<h3>Classification (niveau 2)</h3>`;
+        for(const kind of kindNames.sort()){
+          const types = classify[kind];
+          const entries = Object.entries(types).sort((a,b)=>(b[1].train+b[1].val)-(a[1].train+a[1].val));
+          const totalK = entries.reduce((s,[,v])=>s+v.train+v.val, 0);
+          h+=`<p><strong>${esc(kind)}</strong> — ${entries.length} types, ${totalK} images total</p>`;
+          h+="<table><thead><tr><th>Type</th><th>Train</th><th>Val</th><th>Total</th><th>Etat</th><th>Repartition</th></tr></thead><tbody>";
+          const maxE = Math.max(...entries.map(([,v])=>v.train+v.val),1);
+          for(const[tid,v]of entries){
+            const tot=v.train+v.val;
+            const pct=Math.round(tot/maxE*100);
+            const badge=tot>=200?'<span class="badge ok">optimal</span>':tot>=80?'<span class="badge ok">bon</span>':tot>=30?'<span class="badge low">viable</span>':'<span class="badge miss">faible</span>';
+            h+=`<tr><td><strong>${esc(tid)}</strong></td><td>${v.train}</td><td>${v.val}</td><td>${tot}</td><td>${badge}</td>`;
+            h+=`<td><div class="bar-wrap"><span class="bar-ok" style="width:${pct}%"></span></div></td></tr>`;
+          }
+          h+="</tbody></table>";
+        }
+      } else {
+        h+=`<p style="color:#8a9a8b">Aucun dataset de classification exporte.</p>`;
+      }
+
+      // Attribute stats
+      const attrKinds = Object.keys(attribute);
+      if(attrKinds.length){
+        h+=`<h3>Attributs (niveau 3)</h3>`;
+        for(const kind of attrKinds.sort()){
+          const typeMap = attribute[kind];
+          for(const[typeId, attrs] of Object.entries(typeMap).sort()){
+            const entries = Object.entries(attrs).sort((a,b)=>(b[1].train+b[1].val)-(a[1].train+a[1].val));
+            const totalT = entries.reduce((s,[,v])=>s+v.train+v.val,0);
+            h+=`<p><strong>${esc(kind)} → ${esc(typeId)}</strong> — ${entries.length} attributs, ${totalT} images</p>`;
+            h+="<table><thead><tr><th>Attribut</th><th>Train</th><th>Val</th><th>Total</th><th>Etat</th></tr></thead><tbody>";
+            for(const[attr,v]of entries){
+              const tot=v.train+v.val;
+              const badge=tot>=150?'<span class="badge ok">optimal</span>':tot>=50?'<span class="badge ok">bon</span>':tot>=20?'<span class="badge low">viable</span>':'<span class="badge miss">faible</span>';
+              h+=`<tr><td><strong>${esc(attr)}</strong></td><td>${v.train}</td><td>${v.val}</td><td>${tot}</td><td>${badge}</td></tr>`;
+            }
+            h+="</tbody></table>";
+          }
+        }
+      }
+
+      el.innerHTML=h;
+    }
+
+    function renderMissing(annotByKind, exportedDatasets, tx){
+      const el = document.getElementById("missingTypes");
+
+      // Collect all type IDs present in annotations
+      const annotTypes = new Set();
+      for(const kd of Object.values(annotByKind)){
+        for(const tid of Object.keys(kd.types||{})) annotTypes.add(tid);
+      }
+      // Collect all type IDs present in exported classify datasets
+      const exportTypes = new Set();
+      for(const ds of Object.values(exportedDatasets)){
+        for(const kindData of Object.values(ds.classify||{})){
+          for(const tid of Object.keys(kindData)) exportTypes.add(tid);
+        }
+      }
+      const allPresent = new Set([...annotTypes, ...exportTypes]);
+
+      let h="";
+      let totalMissing=0;
+      for(const[kind,cat]of Object.entries(tx)){
+        const types=(cat.types||[]);
+        const missing = types.filter(t=>!allPresent.has(t.id));
+        if(!missing.length) continue;
+        totalMissing+=missing.length;
+        h+=`<p><strong>${esc(cat.label||kind)}</strong> — ${missing.length} type(s) sans aucune image :</p><ul>`;
+        for(const t of missing){
+          h+=`<li><span class="badge miss">manquant</span> <strong>${esc(t.label)}</strong> (${esc(t.id)})`;
+          if(t.attributes&&t.attributes.length) h+=` — ${t.attributes.length} attributs a couvrir : ${t.attributes.map(a=>`<code>${esc(a)}</code>`).join(", ")}`;
+          h+=`</li>`;
+        }
+        h+=`</ul>`;
+      }
+
+      if(!totalMissing){
+        el.innerHTML=`<p><span class="badge ok">Tous couverts</span> Chaque type de la taxonomie a au moins une image.</p>`;
+      } else {
+        el.innerHTML=`<p><span class="badge miss">${totalMissing} type(s) manquant(s)</span> sur ${Object.values(tx).reduce((s,c)=>s+(c.types||[]).length,0)} types dans la taxonomie.</p>`+h;
+      }
+    }
+  </script>
+</body>
+</html>

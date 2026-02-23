@@ -1,0 +1,1639 @@
+{
+  "version": 1,
+  "updated_at": "2026-02-23T09:38:36.363315+00:00",
+  "records": {
+    "fashion_csv_lazy/10000.jpg": {
+      "annotation_id": "e1af57e522c540129816d8c239e3dd8e",
+      "created_at": "2026-02-22T21:47:46.377664+00:00",
+      "updated_at": "2026-02-23T09:16:50.549847+00:00",
+      "filename": "fashion_csv_lazy/10000.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "b6e093d55abd4ef8abb714068e049d0f",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10000 | articleType=Skirts | Palm Tree Girls Sp Jace Sko White Skirts",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": "jupe",
+          "attribute": "midi",
+          "bbox": [
+            336.0,
+            490.0,
+            1532.0,
+            1785.0
+          ],
+          "prediction_id": "b6e093d55abd4ef8abb714068e049d0f_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10001.jpg": {
+      "annotation_id": "a64418b9dcc348cf8ad2e9180fd6b289",
+      "created_at": "2026-02-22T21:47:56.988252+00:00",
+      "updated_at": "2026-02-23T09:17:06.746807+00:00",
+      "filename": "fashion_csv_lazy/10001.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "b6e093d55abd4ef8abb714068e049d0f",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10000 | articleType=Skirts | Palm Tree Girls Sp Jace Sko White Skirts",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": "jupe",
+          "attribute": "midi",
+          "bbox": [
+            336.0,
+            490.0,
+            1532.0,
+            1785.0
+          ],
+          "prediction_id": "b6e093d55abd4ef8abb714068e049d0f_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10002.jpg": {
+      "annotation_id": "2207e82d5205420195e2e5b2e94dc9f5",
+      "created_at": "2026-02-22T21:51:59.140531+00:00",
+      "updated_at": "2026-02-23T09:17:09.500666+00:00",
+      "filename": "fashion_csv_lazy/10002.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "b4c5abbbcb7e44c2ad1a0ae23191623f",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10002 | articleType=Skirts | Palm Tree Kids Sp Jema Skt Blue Skirts",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": "jupe",
+          "attribute": "courte",
+          "bbox": [
+            316.0,
+            738.0,
+            1535.0,
+            1643.0
+          ],
+          "prediction_id": "b4c5abbbcb7e44c2ad1a0ae23191623f_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10003.jpg": {
+      "annotation_id": "f187942873174ad4ad3ece64daff7695",
+      "created_at": "2026-02-22T21:52:23.665556+00:00",
+      "updated_at": "2026-02-23T09:17:11.506269+00:00",
+      "filename": "fashion_csv_lazy/10003.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "109e36e078c648c09ad040e8b3fe0155",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10003 | articleType=Tshirts | Nike Women As Nike Eleme White T-Shirt",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_longue",
+          "bbox": [
+            40.0,
+            300.0,
+            1632.0,
+            2200.0
+          ],
+          "prediction_id": "109e36e078c648c09ad040e8b3fe0155_3"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10004.jpg": {
+      "annotation_id": "ee8b9ac8dc4148b0a4b1ad19bee44bbe",
+      "created_at": "2026-02-22T22:02:45.964751+00:00",
+      "updated_at": "2026-02-23T09:17:21.284229+00:00",
+      "filename": "fashion_csv_lazy/10004.jpg",
+      "image_width": 1080,
+      "image_height": 1440,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "62b65a3cffcb4faba9438fbb42e6f733",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10004 | articleType=Shorts | Nike Men As 7 Sw Temp Grey Shorts",
+      "items": [
+        {
+          "class_id": 7,
+          "class_name": "bas",
+          "subcategory": "short",
+          "attribute": "sport",
+          "bbox": [
+            171.0,
+            297.0,
+            930.0,
+            1150.0
+          ],
+          "prediction_id": "62b65a3cffcb4faba9438fbb42e6f733_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10005.jpg": {
+      "annotation_id": "e0c003e8e8a14da6803edc7fbf9324ec",
+      "created_at": "2026-02-22T22:03:45.671892+00:00",
+      "updated_at": "2026-02-23T09:17:24.476040+00:00",
+      "filename": "fashion_csv_lazy/10005.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "d3c934b880944bee935cbe082a4eed5e",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10005 | articleType=Tshirts | Nike Men As Ss Trainin Blue T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            41.0,
+            227.0,
+            1713.0,
+            2247.0
+          ],
+          "prediction_id": "d3c934b880944bee935cbe082a4eed5e_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10006.jpg": {
+      "annotation_id": "231426543630416694341fe8c9cf6d88",
+      "created_at": "2026-02-22T22:04:34.457228+00:00",
+      "updated_at": "2026-02-23T09:17:26.467623+00:00",
+      "filename": "fashion_csv_lazy/10006.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "72070fccb53446e89b94114233f7d791",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10006 | articleType=Tshirts | Nike Men AS T90 Black Tshirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            15.0,
+            230.0,
+            1741.0,
+            2167.0
+          ],
+          "prediction_id": "72070fccb53446e89b94114233f7d791_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10007.jpg": {
+      "annotation_id": "5f25084f11dd44149fd09cd22395fbca",
+      "created_at": "2026-02-22T22:05:50.712358+00:00",
+      "updated_at": "2026-02-23T09:17:28.625972+00:00",
+      "filename": "fashion_csv_lazy/10007.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "ffb59357f117424c925d6575d0183cde",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10007 | articleType=Tshirts | Nike Women As Trophy Swo White T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            66.0,
+            288.0,
+            1654.0,
+            2200.0
+          ],
+          "prediction_id": "ffb59357f117424c925d6575d0183cde_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10008.jpg": {
+      "annotation_id": "978c2af89f5b407aa40202dd341822b3",
+      "created_at": "2026-02-23T07:08:45.375332+00:00",
+      "updated_at": "2026-02-23T09:17:30.555948+00:00",
+      "filename": "fashion_csv_lazy/10008.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "da2996c431204cf689ffdfbe6a0e5f27",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10008 | articleType=Tshirts | Nike Men Town Navy Blue T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            83.0,
+            302.0,
+            1643.0,
+            2156.0
+          ],
+          "prediction_id": "da2996c431204cf689ffdfbe6a0e5f27_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10009.jpg": {
+      "annotation_id": "22aa48cf408e46da978c456597de3d73",
+      "created_at": "2026-02-23T07:08:50.405114+00:00",
+      "updated_at": "2026-02-23T09:17:37.010818+00:00",
+      "filename": "fashion_csv_lazy/10009.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "d8b256c20b9f4118a52f180f8017c4dc",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10009 | articleType=Tshirts | Nike Men Town Round Red Neck T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            68.0,
+            290.0,
+            1700.0,
+            2200.0
+          ],
+          "prediction_id": "d8b256c20b9f4118a52f180f8017c4dc_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10010.jpg": {
+      "annotation_id": "21bace5f7ae34dc09dc183e7800ab05f",
+      "created_at": "2026-02-23T07:11:06.858113+00:00",
+      "updated_at": "2026-02-23T09:17:39.187972+00:00",
+      "filename": "fashion_csv_lazy/10010.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "9942ca84abf0409491608d7eaa0d1374",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10010 | articleType=Tshirts | Nike Men As Showdown F Black T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            120.0,
+            257.0,
+            1700.0,
+            2141.0
+          ],
+          "prediction_id": "9942ca84abf0409491608d7eaa0d1374_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10011.jpg": {
+      "annotation_id": "7ee1e3addcdb4e3d9e9d7d8413878b24",
+      "created_at": "2026-02-23T07:15:00.698631+00:00",
+      "updated_at": "2026-02-23T09:17:41.925210+00:00",
+      "filename": "fashion_csv_lazy/10011.jpg",
+      "image_width": 1080,
+      "image_height": 1440,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "0d576a9757a34abb9bb2b7c4b46440d3",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10011 | articleType=Track Pants | Nike Men Grey Melange Track Pants",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            277.0,
+            0.0,
+            766.0,
+            180.0
+          ],
+          "prediction_id": "0d576a9757a34abb9bb2b7c4b46440d3_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": "jogging",
+          "attribute": "large",
+          "bbox": [
+            273.0,
+            116.0,
+            790.0,
+            1250.0
+          ],
+          "prediction_id": "0d576a9757a34abb9bb2b7c4b46440d3_2"
+        },
+        {
+          "class_id": 13,
+          "class_name": "chaussures",
+          "subcategory": "tong",
+          "attribute": null,
+          "bbox": [
+            315.0,
+            1202.0,
+            656.0,
+            1400.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10012.jpg": {
+      "annotation_id": "6624465805b34e65b579d65cb9c07c3a",
+      "created_at": "2026-02-23T07:22:05.684369+00:00",
+      "updated_at": "2026-02-23T09:17:44.537830+00:00",
+      "filename": "fashion_csv_lazy/10012.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "fbf0c2e3bae54c668e51d52fdc40fc50",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10011 | articleType=Track Pants | Nike Men Grey Melange Track Pants",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": "jogging",
+          "attribute": "slim",
+          "bbox": [
+            320.0,
+            74.0,
+            1530.0,
+            2300.0
+          ],
+          "prediction_id": "fbf0c2e3bae54c668e51d52fdc40fc50_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10022.jpg": {
+      "annotation_id": "6efdd3ee13db4ceead3d1a0acdbca567",
+      "created_at": "2026-02-23T07:36:38.373205+00:00",
+      "updated_at": "2026-02-23T09:17:57.206816+00:00",
+      "filename": "fashion_csv_lazy/10022.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "68725e6cbe11485a9baabec662a60144",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "polo",
+          "attribute": "manche_courte",
+          "bbox": [
+            84.0,
+            293.0,
+            1725.0,
+            2200.0
+          ],
+          "prediction_id": "68725e6cbe11485a9baabec662a60144_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10023.jpg": {
+      "annotation_id": "cb98d18968904529ab15d485403ccacd",
+      "created_at": "2026-02-23T07:36:38.805504+00:00",
+      "updated_at": "2026-02-23T09:17:59.851583+00:00",
+      "filename": "fashion_csv_lazy/10023.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "42c7aa0c8f6648b593fac360f11e1762",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": "legging",
+          "attribute": "sport",
+          "bbox": [
+            528.0,
+            80.0,
+            1300.0,
+            2246.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10024.jpg": {
+      "annotation_id": "fa688da0dfbb47cfa726ac37da9235c6",
+      "created_at": "2026-02-23T07:36:39.070137+00:00",
+      "updated_at": "2026-02-23T09:18:02.114404+00:00",
+      "filename": "fashion_csv_lazy/10024.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "925fd353d1df4c44b59225c57cfcdf89",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            175.0,
+            294.0,
+            1611.0,
+            2168.0
+          ],
+          "prediction_id": "925fd353d1df4c44b59225c57cfcdf89_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10025.jpg": {
+      "annotation_id": "670b7032bd314dfda23ad744fda70238",
+      "created_at": "2026-02-23T07:36:39.604829+00:00",
+      "updated_at": "2026-02-23T09:18:12.845791+00:00",
+      "filename": "fashion_csv_lazy/10025.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "2869234d6ab24693a4d0706f9dcaa562",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_longue",
+          "bbox": [
+            171.0,
+            314.0,
+            1552.0,
+            2160.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10026.jpg": {
+      "annotation_id": "3578f48888104442b09d9051960ad017",
+      "created_at": "2026-02-23T07:36:40.101232+00:00",
+      "updated_at": "2026-02-23T09:18:27.407224+00:00",
+      "filename": "fashion_csv_lazy/10026.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "8e3f21bc97424e599ae690e234b001f6",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            87.0,
+            286.0,
+            1628.0,
+            2167.0
+          ],
+          "prediction_id": "8e3f21bc97424e599ae690e234b001f6_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10027.jpg": {
+      "annotation_id": "d2c324f4902a4c918ddcace2b4fc0257",
+      "created_at": "2026-02-23T07:36:40.864918+00:00",
+      "updated_at": "2026-02-23T09:18:29.445031+00:00",
+      "filename": "fashion_csv_lazy/10027.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "7a58195ff8b74b8a82dd650ddb311c60",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            136.0,
+            307.0,
+            1578.0,
+            2164.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10028.jpg": {
+      "annotation_id": "4ca1a565626b4ade81d18710a7a14eac",
+      "created_at": "2026-02-23T07:36:41.259345+00:00",
+      "updated_at": "2026-02-23T09:18:31.301755+00:00",
+      "filename": "fashion_csv_lazy/10028.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "7c42805112044ecebfe79ab0b1c8a79b",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "polo",
+          "attribute": "manche_courte",
+          "bbox": [
+            250.0,
+            270.0,
+            1560.0,
+            2150.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10029.jpg": {
+      "annotation_id": "69329080e4284683ae5cbf7670d3d3dd",
+      "created_at": "2026-02-23T07:36:41.486118+00:00",
+      "updated_at": "2026-02-23T09:18:33.196329+00:00",
+      "filename": "fashion_csv_lazy/10029.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "17915afeec5b4f919ba5a0fbe505b751",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "hoodie",
+          "attribute": "zip",
+          "bbox": [
+            315.0,
+            302.0,
+            1402.0,
+            2282.0
+          ],
+          "prediction_id": "17915afeec5b4f919ba5a0fbe505b751_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10030.jpg": {
+      "annotation_id": "efce0d6048294bc28213ad3b571a1fba",
+      "created_at": "2026-02-23T07:36:41.863285+00:00",
+      "updated_at": "2026-02-23T09:18:35.078974+00:00",
+      "filename": "fashion_csv_lazy/10030.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "221c06d0cac7409181789e198c7e3058",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            106.0,
+            327.0,
+            1627.0,
+            2166.0
+          ],
+          "prediction_id": "221c06d0cac7409181789e198c7e3058_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10031.jpg": {
+      "annotation_id": "b4ad8186ba524229b4f295f54ae9f272",
+      "created_at": "2026-02-23T07:36:42.446482+00:00",
+      "updated_at": "2026-02-23T09:18:36.807632+00:00",
+      "filename": "fashion_csv_lazy/10031.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "6fc1db7a6868496f8047beec24960fd1",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            59.0,
+            264.0,
+            1683.0,
+            2162.0
+          ],
+          "prediction_id": "6fc1db7a6868496f8047beec24960fd1_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10032.jpg": {
+      "annotation_id": "642893423c5d4235829a141f9921bf75",
+      "created_at": "2026-02-23T07:36:43.238031+00:00",
+      "updated_at": "2026-02-23T09:18:38.756737+00:00",
+      "filename": "fashion_csv_lazy/10032.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "d6f65b77a05b4014907366be8f314e24",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            85.0,
+            306.0,
+            1702.0,
+            2091.0
+          ],
+          "prediction_id": "d6f65b77a05b4014907366be8f314e24_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10033.jpg": {
+      "annotation_id": "ee575fdeb9e4423691f363f824b603cb",
+      "created_at": "2026-02-23T07:36:44.339391+00:00",
+      "updated_at": "2026-02-23T09:18:40.745991+00:00",
+      "filename": "fashion_csv_lazy/10033.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "bf1ffbec7b9c4f908a49eca93bef7de9",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": "short",
+          "attribute": "sport",
+          "bbox": [
+            170.0,
+            243.0,
+            1655.0,
+            2091.0
+          ],
+          "prediction_id": "bf1ffbec7b9c4f908a49eca93bef7de9_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10034.jpg": {
+      "annotation_id": "b3856ee306d240f991ad106e8b941be1",
+      "created_at": "2026-02-23T07:36:46.781539+00:00",
+      "updated_at": "2026-02-23T09:18:42.980750+00:00",
+      "filename": "fashion_csv_lazy/10034.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "7f0fdc0dab39484dbd1bd03c8c6b6d06",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_longue",
+          "bbox": [
+            222.0,
+            320.0,
+            1577.0,
+            2180.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10035.jpg": {
+      "annotation_id": "8a7b1807b5e744c3bc0c5a01703fcaff",
+      "created_at": "2026-02-23T07:36:47.390831+00:00",
+      "updated_at": "2026-02-23T09:18:44.787347+00:00",
+      "filename": "fashion_csv_lazy/10035.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "59f9778367c44ed485264a20018437c7",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": [
+        {
+          "class_id": 13,
+          "class_name": "chaussures",
+          "subcategory": "basket",
+          "attribute": "basse",
+          "bbox": [
+            119.0,
+            693.0,
+            1673.0,
+            1650.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10037.jpg": {
+      "annotation_id": "2c4f4535935b460797a4c272623303da",
+      "created_at": "2026-02-23T07:36:47.850824+00:00",
+      "updated_at": "2026-02-23T09:18:47.230785+00:00",
+      "filename": "fashion_csv_lazy/10037.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "5b4afd345c034765b4c7e31c041cad2f",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 13,
+          "class_name": "chaussures",
+          "subcategory": "basket",
+          "attribute": "basse",
+          "bbox": [
+            109.0,
+            712.0,
+            1667.0,
+            1665.0
+          ],
+          "prediction_id": "5b4afd345c034765b4c7e31c041cad2f_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10039.jpg": {
+      "annotation_id": "d9008f76b31846719733cf57316e0827",
+      "created_at": "2026-02-23T07:36:49.599752+00:00",
+      "updated_at": "2026-02-23T09:18:49.815306+00:00",
+      "filename": "fashion_csv_lazy/10039.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "1761fecbca6642e18ce56240c6004bfa",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 13,
+          "class_name": "chaussures",
+          "subcategory": "basket",
+          "attribute": "basse",
+          "bbox": [
+            145.0,
+            645.0,
+            1672.0,
+            1650.0
+          ],
+          "prediction_id": "1761fecbca6642e18ce56240c6004bfa_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10040.jpg": {
+      "annotation_id": "ba0f08d1f30244eda0f38cd658cc0ca6",
+      "created_at": "2026-02-23T07:36:49.847914+00:00",
+      "updated_at": "2026-02-23T07:36:49.847933+00:00",
+      "filename": "fashion_csv_lazy/10040.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "f518f7cc10d5423d99e746df583a2dee",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": []
+    },
+    "fashion_csv_lazy/10041.jpg": {
+      "annotation_id": "c9a40f3dbdd440c4b1fb540cdc2eed6a",
+      "created_at": "2026-02-23T07:36:52.558345+00:00",
+      "updated_at": "2026-02-23T07:36:52.558364+00:00",
+      "filename": "fashion_csv_lazy/10041.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "36dcfa445a7c451bb75b4eea281bdbd8",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": []
+    },
+    "fashion_csv_lazy/10042.jpg": {
+      "annotation_id": "c3a2de8700c3410594fd6eb2db42aa0d",
+      "created_at": "2026-02-23T07:36:55.539860+00:00",
+      "updated_at": "2026-02-23T07:36:55.539880+00:00",
+      "filename": "fashion_csv_lazy/10042.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "43163c069ce5404a84cccf317f456f35",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 0 bbox",
+      "items": []
+    },
+    "fashion_csv_lazy/10043.jpg": {
+      "annotation_id": "f7fcb60b32444003805d63398444898d",
+      "created_at": "2026-02-23T07:36:55.752990+00:00",
+      "updated_at": "2026-02-23T07:36:55.753004+00:00",
+      "filename": "fashion_csv_lazy/10043.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "b9eb3392c5084416a132b6e60951e252",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            406.0,
+            1833.0,
+            1338.0,
+            2400.0
+          ],
+          "prediction_id": "b9eb3392c5084416a132b6e60951e252_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            300.0,
+            561.0,
+            1528.0,
+            1943.0
+          ],
+          "prediction_id": "b9eb3392c5084416a132b6e60951e252_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10044.jpg": {
+      "annotation_id": "41b6cb795a9940808c8dac4e9b3ce7e7",
+      "created_at": "2026-02-23T07:36:55.962265+00:00",
+      "updated_at": "2026-02-23T07:36:55.962280+00:00",
+      "filename": "fashion_csv_lazy/10044.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "8605b5998cf04e9285f70c53adafba86",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            473.0,
+            1822.0,
+            1382.0,
+            2400.0
+          ],
+          "prediction_id": "8605b5998cf04e9285f70c53adafba86_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            320.0,
+            601.0,
+            1596.0,
+            1964.0
+          ],
+          "prediction_id": "8605b5998cf04e9285f70c53adafba86_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10045.jpg": {
+      "annotation_id": "c109febfcc5a478daadfdfee581f5dda",
+      "created_at": "2026-02-23T07:36:56.363654+00:00",
+      "updated_at": "2026-02-23T07:36:56.363668+00:00",
+      "filename": "fashion_csv_lazy/10045.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "35097261eb354b529a1e678cdc9f496e",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            352.0,
+            626.0,
+            1556.0,
+            1903.0
+          ],
+          "prediction_id": "35097261eb354b529a1e678cdc9f496e_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            506.0,
+            1845.0,
+            1337.0,
+            2400.0
+          ],
+          "prediction_id": "35097261eb354b529a1e678cdc9f496e_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10046.jpg": {
+      "annotation_id": "9cb0dcb085be44309c75d70883353931",
+      "created_at": "2026-02-23T07:36:57.506956+00:00",
+      "updated_at": "2026-02-23T07:36:57.506971+00:00",
+      "filename": "fashion_csv_lazy/10046.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "324959b7ba864cdd84fe49666f296a6e",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            338.0,
+            632.0,
+            1546.0,
+            1979.0
+          ],
+          "prediction_id": "324959b7ba864cdd84fe49666f296a6e_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            485.0,
+            1874.0,
+            1324.0,
+            2400.0
+          ],
+          "prediction_id": "324959b7ba864cdd84fe49666f296a6e_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10047.jpg": {
+      "annotation_id": "9fa6ef69c612477585d91b49746b9c45",
+      "created_at": "2026-02-23T07:36:59.666394+00:00",
+      "updated_at": "2026-02-23T07:36:59.666410+00:00",
+      "filename": "fashion_csv_lazy/10047.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "542f53cef886457c9c146ad99eee64e8",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            450.0,
+            1861.0,
+            1311.0,
+            2400.0
+          ],
+          "prediction_id": "542f53cef886457c9c146ad99eee64e8_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            303.0,
+            612.0,
+            1583.0,
+            1967.0
+          ],
+          "prediction_id": "542f53cef886457c9c146ad99eee64e8_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10048.jpg": {
+      "annotation_id": "a787c912c1b04a42a4a09340225272e4",
+      "created_at": "2026-02-23T07:37:05.328120+00:00",
+      "updated_at": "2026-02-23T07:37:05.328134+00:00",
+      "filename": "fashion_csv_lazy/10048.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "401304316e2f496da87800c6cb221cda",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            348.0,
+            644.0,
+            1509.0,
+            1979.0
+          ],
+          "prediction_id": "401304316e2f496da87800c6cb221cda_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            543.0,
+            1914.0,
+            1349.0,
+            2400.0
+          ],
+          "prediction_id": "401304316e2f496da87800c6cb221cda_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10049.jpg": {
+      "annotation_id": "0a39593f997248679bd2afdd92cb14ba",
+      "created_at": "2026-02-23T07:37:05.951085+00:00",
+      "updated_at": "2026-02-23T07:37:05.951099+00:00",
+      "filename": "fashion_csv_lazy/10049.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "ffc8197e35f549fd8e4436db59937ce8",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            252.0,
+            598.0,
+            1552.0,
+            1975.0
+          ],
+          "prediction_id": "ffc8197e35f549fd8e4436db59937ce8_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            492.0,
+            1847.0,
+            1360.0,
+            2400.0
+          ],
+          "prediction_id": "ffc8197e35f549fd8e4436db59937ce8_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10050.jpg": {
+      "annotation_id": "9c2a2c71797641baaa0bceaf903405aa",
+      "created_at": "2026-02-23T07:37:07.280924+00:00",
+      "updated_at": "2026-02-23T07:37:07.280945+00:00",
+      "filename": "fashion_csv_lazy/10050.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "52c8206d3f994fc18d9d6b82d8a3e8b2",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            486.0,
+            1855.0,
+            1337.0,
+            2400.0
+          ],
+          "prediction_id": "52c8206d3f994fc18d9d6b82d8a3e8b2_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            323.0,
+            603.0,
+            1571.0,
+            1950.0
+          ],
+          "prediction_id": "52c8206d3f994fc18d9d6b82d8a3e8b2_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10051.jpg": {
+      "annotation_id": "449e73386043487a9704201fc1d23d05",
+      "created_at": "2026-02-23T07:37:07.760586+00:00",
+      "updated_at": "2026-02-23T07:37:07.760607+00:00",
+      "filename": "fashion_csv_lazy/10051.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "1ad3c37f8a1245a2ada5fca6db0ed9f8",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            430.0,
+            1890.0,
+            1316.0,
+            2400.0
+          ],
+          "prediction_id": "1ad3c37f8a1245a2ada5fca6db0ed9f8_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            236.0,
+            584.0,
+            1592.0,
+            2053.0
+          ],
+          "prediction_id": "1ad3c37f8a1245a2ada5fca6db0ed9f8_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10052.jpg": {
+      "annotation_id": "b5c1a019ed4a416598dc5cd1060a612b",
+      "created_at": "2026-02-23T07:37:11.281376+00:00",
+      "updated_at": "2026-02-23T07:37:11.281394+00:00",
+      "filename": "fashion_csv_lazy/10052.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "97405dd454934473b8ac3147a6554605",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            636.0,
+            132.0,
+            1322.0,
+            729.0
+          ],
+          "prediction_id": "97405dd454934473b8ac3147a6554605_1"
+        },
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            616.0,
+            0.0,
+            1250.0,
+            241.0
+          ],
+          "prediction_id": "97405dd454934473b8ac3147a6554605_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10053.jpg": {
+      "annotation_id": "2db64fae84c14ec8ab60997dc94a8cdc",
+      "created_at": "2026-02-23T07:37:11.560090+00:00",
+      "updated_at": "2026-02-23T07:37:11.560103+00:00",
+      "filename": "fashion_csv_lazy/10053.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "74f563b0d3984c7e91af8d0cdfad9d90",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 2 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            1176.0,
+            734.0,
+            1800.0,
+            1588.0
+          ],
+          "prediction_id": "74f563b0d3984c7e91af8d0cdfad9d90_1"
+        },
+        {
+          "class_id": 11,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            577.0,
+            720.0,
+            1224.0,
+            1564.0
+          ],
+          "prediction_id": "74f563b0d3984c7e91af8d0cdfad9d90_2"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10054.jpg": {
+      "annotation_id": "e44b7d2dc99c48a59861613c1ef2c711",
+      "created_at": "2026-02-23T07:37:13.876091+00:00",
+      "updated_at": "2026-02-23T07:37:13.876104+00:00",
+      "filename": "fashion_csv_lazy/10054.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "batch_auto_annotate",
+      "request_id": "2ad94b480afd43af89518415335751c3",
+      "model_type": "detect",
+      "note": "Auto-annote (conf=0.4, imgsz=640), 1 bbox",
+      "items": [
+        {
+          "class_id": 5,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            521.0,
+            636.0,
+            1375.0,
+            1776.0
+          ],
+          "prediction_id": "2ad94b480afd43af89518415335751c3_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10056.jpg": {
+      "annotation_id": "6d7208ec274249a980561aab0c3d676e",
+      "created_at": "2026-02-23T07:37:52.212946+00:00",
+      "updated_at": "2026-02-23T07:37:52.212961+00:00",
+      "filename": "fashion_csv_lazy/10056.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "csv_lazy_queue_bot1",
+      "request_id": "68080c00a79b489eb592cdf8313168af",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10056 | articleType=Tracksuits | ADIDAS Men Cfc Pes Black Tracksuits",
+      "items": [
+        {
+          "class_id": 6,
+          "class_name": "bas",
+          "subcategory": "survetement",
+          "attribute": null,
+          "bbox": [
+            588.0,
+            1108.0,
+            1161.0,
+            2184.0
+          ],
+          "prediction_id": "68080c00a79b489eb592cdf8313168af_1"
+        },
+        {
+          "class_id": 2,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            562.0,
+            444.0,
+            1265.0,
+            1241.0
+          ],
+          "prediction_id": "68080c00a79b489eb592cdf8313168af_2"
+        },
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": null,
+          "attribute": null,
+          "bbox": [
+            545.0,
+            422.0,
+            1257.0,
+            1247.0
+          ],
+          "prediction_id": "68080c00a79b489eb592cdf8313168af_3"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10015.jpg": {
+      "annotation_id": "141807c0022c49b68215765548c54340",
+      "created_at": "2026-02-23T08:31:27.578882+00:00",
+      "updated_at": "2026-02-23T09:17:52.861108+00:00",
+      "filename": "fashion_csv_lazy/10015.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "8ed817d65c6e4af9b06ff4588e47786f",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10015 | articleType=Tshirts | Locomotive Men American Glory White Tshirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            301.0,
+            636.0,
+            1450.0,
+            1981.0
+          ],
+          "prediction_id": "8ed817d65c6e4af9b06ff4588e47786f_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": "jean",
+          "attribute": "droit",
+          "bbox": [
+            418.0,
+            1849.0,
+            1265.0,
+            2400.0
+          ],
+          "prediction_id": "8ed817d65c6e4af9b06ff4588e47786f_2"
+        },
+        {
+          "class_id": 15,
+          "class_name": "accessoires",
+          "subcategory": "montre",
+          "attribute": "bracelet_cuir",
+          "bbox": [
+            1234.0,
+            1952.0,
+            1406.0,
+            2063.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    },
+    "fashion_csv_lazy/10013.jpg": {
+      "annotation_id": "483014b3962149beb52401b060218066",
+      "created_at": "2026-02-23T08:32:12.373531+00:00",
+      "updated_at": "2026-02-23T09:17:47.452512+00:00",
+      "filename": "fashion_csv_lazy/10013.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "e9d9ec3180ca4cecb71e5d41e3d482cf",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10013 | articleType=Tshirts | Nike Men As Ss Cruiser Yellow T-Shirts",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            46.0,
+            356.0,
+            1714.0,
+            2194.0
+          ],
+          "prediction_id": "e9d9ec3180ca4cecb71e5d41e3d482cf_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10014.jpg": {
+      "annotation_id": "3512f5031c7f4d86b6b7f9a0817a42da",
+      "created_at": "2026-02-23T09:27:02.340854+00:00",
+      "updated_at": "2026-02-23T09:27:06.228298+00:00",
+      "filename": "fashion_csv_lazy/10014.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": false,
+      "source": "csv_lazy_queue_bot1",
+      "request_id": "5525a5f8195c4224b0b672b0b9cecd45",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10014 | articleType=Caps | Nike Unisex Feather lite Blue Caps",
+      "items": [
+        {
+          "class_id": 14,
+          "class_name": "accessoire",
+          "subcategory": "casquette",
+          "attribute": null,
+          "bbox": [
+            411.0,
+            752.0,
+            1427.0,
+            1753.0
+          ],
+          "prediction_id": "5525a5f8195c4224b0b672b0b9cecd45_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10016.jpg": {
+      "annotation_id": "f8665e5f4e714c8591e90d23d6cb92f8",
+      "created_at": "2026-02-23T09:31:04.530818+00:00",
+      "updated_at": "2026-02-23T09:32:32.691118+00:00",
+      "filename": "fashion_csv_lazy/10016.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "93f68d6d47fa47cc93eaf0cd8710ee64",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10016 | articleType=Dresses | Palm Tree Girl's Cr Blossom Drs Pink Dresses",
+      "items": [
+        {
+          "class_id": 0,
+          "class_name": "robe",
+          "subcategory": "robe_midi",
+          "attribute": "sans_manche",
+          "bbox": [
+            312.0,
+            243.0,
+            1489.0,
+            2100.0
+          ],
+          "prediction_id": "93f68d6d47fa47cc93eaf0cd8710ee64_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10017.jpg": {
+      "annotation_id": "e1776d72f1cf498c93e85765a7a0dc2d",
+      "created_at": "2026-02-23T09:32:33.974518+00:00",
+      "updated_at": "2026-02-23T09:34:57.209255+00:00",
+      "filename": "fashion_csv_lazy/10017.jpg",
+      "image_width": 1800,
+      "image_height": 2400,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "9da95e667cf14a55b135f3beb1d64ffd",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10017 | articleType=Jackets | Nike Women As The Windru Blue Jackets",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "hoodie",
+          "attribute": "zip",
+          "bbox": [
+            287.0,
+            152.0,
+            1513.0,
+            2300.0
+          ],
+          "prediction_id": "9da95e667cf14a55b135f3beb1d64ffd_1"
+        }
+      ]
+    },
+    "fashion_csv_lazy/10018.jpg": {
+      "annotation_id": "68505e26196d485abc996b636ce8e2d3",
+      "created_at": "2026-02-23T09:35:01.038623+00:00",
+      "updated_at": "2026-02-23T09:38:36.363297+00:00",
+      "filename": "fashion_csv_lazy/10018.jpg",
+      "image_width": 1080,
+      "image_height": 1440,
+      "approved": true,
+      "source": "dataset_builder",
+      "request_id": "dcd1edb4566f45a2a5226961249960e4",
+      "model_type": "detect",
+      "note": "Pre-annotation CSV + bot1 | id=10018 | articleType=Shorts | Nike Men Black Three Quarter Track Pants",
+      "items": [
+        {
+          "class_id": 1,
+          "class_name": "haut",
+          "subcategory": "t-shirt",
+          "attribute": "manche_courte",
+          "bbox": [
+            301.0,
+            0.0,
+            808.0,
+            184.0
+          ],
+          "prediction_id": "dcd1edb4566f45a2a5226961249960e4_1"
+        },
+        {
+          "class_id": 10,
+          "class_name": "bas",
+          "subcategory": "short",
+          "attribute": "sport",
+          "bbox": [
+            260.0,
+            148.0,
+            773.0,
+            958.0
+          ],
+          "prediction_id": "dcd1edb4566f45a2a5226961249960e4_2"
+        },
+        {
+          "class_id": 13,
+          "class_name": "chaussures",
+          "subcategory": "sneaker",
+          "attribute": "basse",
+          "bbox": [
+            386.0,
+            1011.0,
+            723.0,
+            1390.0
+          ],
+          "prediction_id": null
+        }
+      ]
+    }
+  }
+}
