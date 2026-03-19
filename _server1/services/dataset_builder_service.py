@@ -8,7 +8,7 @@ import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from threading import Lock, Thread
+from threading import Lock
 from uuid import uuid4
 import urllib.error
 import urllib.parse
@@ -2183,7 +2183,9 @@ def archive_validated_images():
 
 def get_training_state():
     with _training_lock:
-        return _load_training_state()
+        state = _load_training_state()
+        state = _refresh_training_state_locked(state)
+        return state
 
 
 def _tail_log_file(log_file_path, max_lines=200):
@@ -2225,6 +2227,7 @@ def _extract_epoch_progress(line):
 def get_training_log(run_id=None, tail_lines=200):
     with _training_lock:
         state = _load_training_state()
+        state = _refresh_training_state_locked(state)
 
     if run_id:
         run_id = str(run_id).strip()
@@ -2241,98 +2244,143 @@ def get_training_log(run_id=None, tail_lines=200):
     }
 
 
-def _training_worker(state, command, run_id, log_file_path, output_dir):
-    return_code = -1
-    error_message = None
+def _parse_training_log_snapshot(log_file_path, max_lines=None):
+    log_path = Path(log_file_path)
+    if not log_path.exists():
+        return {
+            "current_epoch": None,
+            "total_epochs": None,
+            "last_progress_at": None,
+            "completed": False,
+            "failed": False,
+            "error": None,
+            "save_dir": None,
+        }
 
     try:
-        with Path(log_file_path).open("w", encoding="utf-8") as log_handle:
-            log_handle.write(f"started_at={_now_iso()}\n")
-            log_handle.write(f"command={' '.join(command)}\n\n")
-            log_handle.flush()
+        lines = log_path.read_text(encoding="utf-8", errors="replace").splitlines()
+    except OSError:
+        return {
+            "current_epoch": None,
+            "total_epochs": None,
+            "last_progress_at": None,
+            "completed": False,
+            "failed": False,
+            "error": None,
+            "save_dir": None,
+        }
 
-            process = subprocess.Popen(
-                command,
-                cwd=str(PROJECT_ROOT),
-                stdout=subprocess.PIPE,
-                stderr=subprocess.STDOUT,
-                text=True,
-                bufsize=1,
-            )
-            if process.stdout is not None:
-                for line in process.stdout:
-                    log_handle.write(line)
-                    progress = _extract_epoch_progress(line)
-                    if progress is not None:
-                        current_epoch, total_epochs = progress
-                        now_dt = datetime.now(timezone.utc)
-                        with _training_lock:
-                            latest_state = _load_training_state()
-                            if latest_state.get("run_id") != run_id:
-                                continue
+    if max_lines is not None and max_lines > 0:
+        lines = lines[-max_lines:]
 
-                            previous_epoch = int(latest_state.get("current_epoch") or 0)
-                            previous_total = int(latest_state.get("total_epochs") or 0)
-                            if previous_epoch == current_epoch and previous_total == total_epochs:
-                                continue
+    snapshot = {
+        "current_epoch": None,
+        "total_epochs": None,
+        "last_progress_at": None,
+        "completed": False,
+        "failed": False,
+        "error": None,
+        "save_dir": None,
+    }
 
-                            started_dt = _parse_iso_datetime(latest_state.get("started_at")) or now_dt
-                            elapsed_seconds = max((now_dt - started_dt).total_seconds(), 0.0)
+    for line in lines:
+        progress = _extract_epoch_progress(line)
+        if progress is not None:
+            snapshot["current_epoch"], snapshot["total_epochs"] = progress
+            snapshot["last_progress_at"] = _now_iso()
+            continue
 
-                            eta_seconds = None
-                            estimated_finish_at = None
-                            if current_epoch > 0 and elapsed_seconds > 0.0:
-                                avg_seconds_per_epoch = elapsed_seconds / float(current_epoch)
-                                remaining_epochs = max(total_epochs - current_epoch, 0)
-                                eta_seconds = max(int(round(avg_seconds_per_epoch * remaining_epochs)), 0)
-                                estimated_finish_at = (now_dt + timedelta(seconds=eta_seconds)).isoformat()
+        stripped = str(line).strip()
+        if not stripped.startswith("{"):
+            continue
+        try:
+            payload = json.loads(stripped)
+        except json.JSONDecodeError:
+            continue
 
-                            latest_state["current_epoch"] = int(current_epoch)
-                            latest_state["total_epochs"] = int(total_epochs)
-                            latest_state["progress_percent"] = round(
-                                float(current_epoch) * 100.0 / float(max(total_epochs, 1)),
-                                2,
-                            )
-                            latest_state["eta_seconds"] = eta_seconds
-                            latest_state["estimated_finish_at"] = estimated_finish_at
-                            latest_state["last_progress_at"] = now_dt.isoformat()
-                            _save_training_state(latest_state)
-            return_code = process.wait()
-    except Exception as err:
-        error_message = str(err)
+        if payload.get("event") == "training_end":
+            snapshot["completed"] = True
+            save_dir = payload.get("save_dir")
+            snapshot["save_dir"] = str(save_dir).strip() if save_dir else None
+        elif payload.get("event") == "training_error":
+            snapshot["failed"] = True
+            snapshot["error"] = str(payload.get("error") or "Training failed.")
 
-    with _training_lock:
-        latest_state = _load_training_state()
-        if latest_state.get("run_id") != run_id:
-            return
+    return snapshot
 
-        latest_state["finished_at"] = _now_iso()
-        latest_state["return_code"] = return_code
-        latest_state["output_dir"] = str(output_dir)
-        if return_code == 0 and not error_message:
-            latest_state["status"] = "completed"
-            latest_state["last_completed_at"] = latest_state["finished_at"]
-            latest_state["last_completed_run_id"] = run_id
-            total_epochs = int(latest_state.get("total_epochs") or latest_state.get("epochs") or 0)
-            latest_state["current_epoch"] = total_epochs
-            latest_state["total_epochs"] = total_epochs
-            latest_state["progress_percent"] = 100.0 if total_epochs > 0 else None
-            latest_state["eta_seconds"] = 0
-            latest_state["estimated_finish_at"] = latest_state["finished_at"]
-            latest_state["error"] = None
-        else:
-            latest_state["status"] = "failed"
-            latest_state["eta_seconds"] = None
-            latest_state["error"] = error_message or f"Training failed with return code {return_code}"
 
-        # -- Publier le modele dans trained_models/ pour auto-detection --
-        if latest_state["status"] == "completed":
-            try:
-                _publish_trained_model(latest_state)
-            except Exception as pub_err:  # pragma: no cover
-                latest_state["publish_error"] = str(pub_err)
+def _is_process_alive(pid):
+    try:
+        pid = int(pid)
+    except (TypeError, ValueError):
+        return False
+    if pid <= 0:
+        return False
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
 
-        _save_training_state(latest_state)
+
+def _refresh_training_state_locked(state):
+    if not isinstance(state, dict):
+        state = {"status": "idle"}
+
+    if state.get("status") != "running":
+        return state
+
+    log_file = state.get("log_file")
+    snapshot = _parse_training_log_snapshot(log_file, max_lines=5000) if log_file else None
+    if snapshot is not None:
+        current_epoch = snapshot.get("current_epoch")
+        total_epochs = snapshot.get("total_epochs")
+        if current_epoch is not None and total_epochs is not None:
+            state["current_epoch"] = int(current_epoch)
+            state["total_epochs"] = int(total_epochs)
+            state["progress_percent"] = round(float(current_epoch) * 100.0 / float(max(total_epochs, 1)), 2)
+            if snapshot.get("last_progress_at"):
+                state["last_progress_at"] = snapshot["last_progress_at"]
+
+    pid = state.get("pid")
+    if _is_process_alive(pid):
+        _save_training_state(state)
+        return state
+
+    finished_at = _now_iso()
+    state["finished_at"] = finished_at
+    state["pid"] = None
+    state["eta_seconds"] = 0 if snapshot and snapshot.get("completed") else None
+    state["estimated_finish_at"] = finished_at if snapshot and snapshot.get("completed") else None
+
+    if snapshot and snapshot.get("completed"):
+        state["status"] = "completed"
+        state["last_completed_at"] = finished_at
+        state["last_completed_run_id"] = state.get("run_id")
+        total_epochs = int(state.get("total_epochs") or state.get("epochs") or 0)
+        state["current_epoch"] = total_epochs
+        state["total_epochs"] = total_epochs
+        state["progress_percent"] = 100.0 if total_epochs > 0 else None
+        state["return_code"] = 0
+        state["error"] = None
+        save_dir = snapshot.get("save_dir")
+        if save_dir:
+            state["output_dir"] = str(save_dir)
+        try:
+            _publish_trained_model(state)
+        except Exception as pub_err:  # pragma: no cover
+            state["publish_error"] = str(pub_err)
+    else:
+        state["status"] = "failed"
+        state["return_code"] = state.get("return_code") if state.get("return_code") is not None else -1
+        state["error"] = (
+            snapshot.get("error")
+            if snapshot and snapshot.get("error")
+            else "Le processus d'entrainement ne tourne plus. Le serveur a probablement redemarre pendant le training."
+        )
+
+    _save_training_state(state)
+    return state
 
 
 def _publish_trained_model(state):
@@ -2468,6 +2516,7 @@ def start_training_job(
 
     with _training_lock:
         state = _load_training_state()
+        state = _refresh_training_state_locked(state)
         if state.get("status") == "running":
             raise DatasetBuilderValidationError(
                 f"Un entrainement est deja en cours (run_id={state.get('run_id')})."
@@ -2504,6 +2553,22 @@ def start_training_job(
             "weights",
         ]
 
+        with Path(log_file).open("w", encoding="utf-8") as log_handle:
+            log_handle.write(f"started_at={_now_iso()}\n")
+            log_handle.write(f"command={' '.join(command)}\n\n")
+
+        log_stream = Path(log_file).open("a", encoding="utf-8")
+        process = subprocess.Popen(
+            command,
+            cwd=str(PROJECT_ROOT),
+            stdout=log_stream,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+            start_new_session=True,
+        )
+        log_stream.close()
+
         state = {
             "status": "running",
             "run_id": run_id,
@@ -2525,6 +2590,7 @@ def start_training_job(
             "last_progress_at": None,
             "started_at": _now_iso(),
             "finished_at": None,
+            "pid": process.pid,
             "last_completed_at": previous_last_completed_at,
             "last_completed_run_id": previous_last_completed_run_id,
             "return_code": None,
@@ -2533,13 +2599,6 @@ def start_training_job(
             "error": None,
         }
         _save_training_state(state)
-
-        worker = Thread(
-            target=_training_worker,
-            args=(dict(state), command, run_id, log_file, output_dir),
-            daemon=True,
-        )
-        worker.start()
 
     return state
 
